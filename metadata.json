@@ -1,0 +1,6 @@
+{
+  "name": "Octi the Space Octopus",
+  "description": "Small-batch 3D-printed articulated space octopuses—born from a cosmic constellation vision and turned into endless silly desk companions. Join the first drop waitlist.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
