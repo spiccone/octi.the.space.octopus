@@ -24,6 +24,8 @@ export interface PastOctiRender {
   editionNote: string;
   src: string;
   alt: string;
+  photoSrc?: string;
+  photoAlt?: string;
 }
 
 export interface PumpkinGallerySlide {
@@ -32,6 +34,19 @@ export interface PumpkinGallerySlide {
   src: string;
   alt: string;
   caption: string;
+}
+
+export interface GalleryPhotoCard {
+  id: string;
+  title: string;
+  conceptName: string;
+  voteLabel: string;
+  meta: string;
+  description: string;
+  src: string;
+  alt: string;
+  surfaceClass: string;
+  slides?: PumpkinGallerySlide[];
 }
 
 export interface FloatingOctiItem {
@@ -73,8 +88,17 @@ export const FEATURED_RENDER_SLIDES: ThemedRenderSlide[] = [
   },
 ];
 
-/* Past Octi 3D renders carousel underneath the Origin Story */
+/* Past Octi 3D renders carousel underneath the Origin Story (supports optional real-photo toggle) */
 export const PAST_OCTI_RENDERS: PastOctiRender[] = [
+  {
+    id: 'past-demon',
+    name: 'Demon Octi',
+    editionNote: 'Spooky Crew · Curved black horns & mischief',
+    src: '/assets/octi-demon-cutout.png',
+    alt: '3D render of crimson red Demon Octi with glossy curved black horns and dark eyes',
+    photoSrc: '/assets/octi-demon-red-photo.jpg',
+    photoAlt: 'Real 3D-printed red Demon Octi with curved black horns floating against a dark starry backdrop',
+  },
   {
     id: 'past-cat',
     name: 'Black Cat Octi',
@@ -159,6 +183,44 @@ export const UNDIE_OCTI_MEDIA = {
   description:
     'Made for lingerie night on the Happy Thursday cruiser ride—sparkly black prints dressed up in metallic purple, teal, and blush straps.',
 };
+
+export const GALLERY_PHOTO_CARDS: GalleryPhotoCard[] = [
+  {
+    id: 'gallery-pumpkins',
+    title: 'Pumpkin Patch Octis',
+    conceptName: 'Pumpkin Patch Octis',
+    voteLabel: 'Vote for Pumpkins',
+    meta: 'Seasonal Edition · Glow-in-the-Dark',
+    description: PUMPKIN_GALLERY_SLIDES[0].caption,
+    src: PUMPKIN_GALLERY_SLIDES[0].src,
+    alt: PUMPKIN_GALLERY_SLIDES[0].alt,
+    surfaceClass: 'bg-[#070914]',
+    slides: PUMPKIN_GALLERY_SLIDES,
+  },
+  {
+    id: 'gallery-undie',
+    title: UNDIE_OCTI_MEDIA.title,
+    conceptName: UNDIE_OCTI_MEDIA.title,
+    voteLabel: 'Vote for Undie Octis',
+    meta: UNDIE_OCTI_MEDIA.meta,
+    description: UNDIE_OCTI_MEDIA.description,
+    src: UNDIE_OCTI_MEDIA.src,
+    alt: UNDIE_OCTI_MEDIA.alt,
+    surfaceClass: 'bg-[#ECE6E1]',
+  },
+  {
+    id: 'gallery-cyan-demon',
+    title: 'Glow Demon Octi',
+    conceptName: 'Demon Octi',
+    voteLabel: 'Vote for Demon Octi',
+    meta: 'Spooky Crew · Luminous Cyan Variant',
+    description:
+      'A glowing cyan test print of Demon Octi with curved black horns and jet-black eyes floating in a starry void.',
+    src: '/assets/aistudio/IMG_4458_3_e2bc1a7e.jpg',
+    alt: 'Glowing cyan 3D-printed Demon Octi with curved black horns floating against a dark starry sequined backdrop',
+    surfaceClass: 'bg-[#070914]',
+  },
+];
 
 export const PRINT_BED_MEDIA = {
   src: '/assets/aistudio/IMG_3058_92a3d558.jpg',

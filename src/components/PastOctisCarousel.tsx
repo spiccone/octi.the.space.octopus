@@ -1,5 +1,5 @@
-import { useRef } from 'react';
-import { Check, ChevronLeft, ChevronRight } from 'lucide-react';
+import { useRef, useState } from 'react';
+import { Box, Camera, Check, ChevronLeft, ChevronRight } from 'lucide-react';
 import { PAST_OCTI_RENDERS } from '../data/octiContent';
 
 interface PastOctisCarouselProps {
@@ -12,6 +12,9 @@ export function PastOctisCarousel({
   onSelectConcept,
 }: PastOctisCarouselProps) {
   const scrollerRef = useRef<HTMLDivElement | null>(null);
+  const [showingPhotoIds, setShowingPhotoIds] = useState<
+    Record<string, boolean>
+  >({});
 
   function scrollByDirection(direction: 'left' | 'right') {
     const el = scrollerRef.current;
@@ -21,6 +24,13 @@ export function PastOctisCarousel({
       left: direction === 'left' ? -distance : distance,
       behavior: 'smooth',
     });
+  }
+
+  function togglePhotoView(id: string) {
+    setShowingPhotoIds((prev) => ({
+      ...prev,
+      [id]: !prev[id],
+    }));
   }
 
   return (
@@ -35,6 +45,9 @@ export function PastOctisCarousel({
             <h2 className="mt-1.5 font-display text-xl font-bold text-[#F6F7FC] sm:text-2xl">
               Earlier cosmic forms from the archive.
             </h2>
+            <p className="mt-1 text-xs text-[#A4AEC8]">
+              Switch between 3D renders and real print photos wherever available.
+            </p>
           </div>
 
           <div className="flex items-center gap-2">
@@ -63,19 +76,77 @@ export function PastOctisCarousel({
         >
           {PAST_OCTI_RENDERS.map((octi) => {
             const isSelected = selectedConcept === octi.name;
+            const hasPhoto = Boolean(octi.photoSrc);
+            const isShowingPhoto = hasPhoto && Boolean(showingPhotoIds[octi.id]);
+
             return (
               <article
                 key={octi.id}
-                className="group flex w-[250px] shrink-0 snap-start flex-col justify-between rounded-2xl border border-[#F6F7FC]/10 bg-[#101428]/75 p-5 transition-colors duration-200 hover:border-[#F6F7FC]/24 sm:w-[290px] lg:w-[calc(33.333%-14px)] lg:min-w-[270px]"
+                className="group flex w-[260px] shrink-0 snap-start flex-col justify-between rounded-2xl border border-[#F6F7FC]/10 bg-[#101428]/75 p-5 transition-colors duration-200 hover:border-[#F6F7FC]/24 sm:w-[300px] lg:w-[calc(33.333%-14px)] lg:min-w-[280px]"
               >
-                <div className="flex h-36 items-center justify-center sm:h-40">
-                  <img
-                    src={octi.src}
-                    alt={octi.alt}
-                    loading="lazy"
-                    referrerPolicy="no-referrer"
-                    className="max-h-full max-w-[78%] select-none object-contain transition-transform duration-300 ease-out group-hover:scale-105"
-                  />
+                <div className="relative h-48 w-full overflow-hidden rounded-xl bg-[#070914]/55 sm:h-52">
+                  {/* 3D Render layer */}
+                  <div
+                    className={`absolute inset-0 flex items-center justify-center p-4 transition-opacity duration-300 ${
+                      isShowingPhoto
+                        ? 'pointer-events-none opacity-0'
+                        : 'opacity-100'
+                    }`}
+                  >
+                    <img
+                      src={octi.src}
+                      alt={octi.alt}
+                      loading="lazy"
+                      referrerPolicy="no-referrer"
+                      className="max-h-full max-w-[82%] select-none object-contain transition-transform duration-300 ease-out group-hover:scale-105"
+                    />
+                  </div>
+
+                  {/* Real Print Photo layer (when available) */}
+                  {octi.photoSrc && (
+                    <div
+                      className={`absolute inset-0 transition-opacity duration-300 ${
+                        isShowingPhoto
+                          ? 'opacity-100'
+                          : 'pointer-events-none opacity-0'
+                      }`}
+                    >
+                      <img
+                        src={octi.photoSrc}
+                        alt={octi.photoAlt ?? `Real printed photo of ${octi.name}`}
+                        loading="lazy"
+                        referrerPolicy="no-referrer"
+                        className="h-full w-full select-none object-cover"
+                      />
+                    </div>
+                  )}
+
+                  {/* Render <-> Real Photo toggle button */}
+                  {hasPhoto && (
+                    <button
+                      type="button"
+                      onClick={() => togglePhotoView(octi.id)}
+                      aria-pressed={isShowingPhoto}
+                      aria-label={
+                        isShowingPhoto
+                          ? `Show 3D render of ${octi.name}`
+                          : `Show real photo of ${octi.name}`
+                      }
+                      className="absolute right-2.5 top-2.5 z-10 inline-flex min-h-[34px] cursor-pointer items-center gap-1.5 rounded-full border border-[#F6F7FC]/20 bg-[#070914]/80 px-3 py-1.5 text-[11px] font-semibold text-[#F6F7FC] backdrop-blur-sm transition-colors duration-150 hover:border-[#84F28B] hover:text-[#84F28B]"
+                    >
+                      {isShowingPhoto ? (
+                        <>
+                          <Box className="h-3.5 w-3.5" aria-hidden="true" />
+                          <span>3D Render</span>
+                        </>
+                      ) : (
+                        <>
+                          <Camera className="h-3.5 w-3.5" aria-hidden="true" />
+                          <span>Real Photo</span>
+                        </>
+                      )}
+                    </button>
+                  )}
                 </div>
 
                 <div className="mt-4 flex items-end justify-between gap-3 border-t border-[#F6F7FC]/8 pt-4">
@@ -112,3 +183,4 @@ export function PastOctisCarousel({
     </section>
   );
 }
+

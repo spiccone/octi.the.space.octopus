@@ -1,10 +1,16 @@
-import { useState } from 'react';
-import { ArrowRight, Check, ChevronLeft, ChevronRight } from 'lucide-react';
+import { useRef, useState } from 'react';
+import {
+  ArrowRight,
+  Check,
+  ChevronLeft,
+  ChevronRight,
+  LayoutGrid,
+  SlidersHorizontal,
+} from 'lucide-react';
 import {
   FLOATING_THEMED_OCTIS,
+  GALLERY_PHOTO_CARDS,
   LINEUP_MEDIA,
-  PUMPKIN_GALLERY_SLIDES,
-  UNDIE_OCTI_MEDIA,
   UPCOMING_CONCEPTS,
 } from '../data/octiContent';
 import { FloatingOctiLayer } from './FloatingOctiLayer';
@@ -21,25 +27,32 @@ export function GallerySection({
   onSelectConcept,
   onJumpToSignup,
 }: GallerySectionProps) {
-  const [pumpkinSlideIndex, setPumpkinSlideIndex] = useState(0);
+  const galleryScrollerRef = useRef<HTMLDivElement | null>(null);
+  const [slideIndices, setSlideIndices] = useState<Record<string, number>>({});
+  const [isExpandedGrid, setIsExpandedGrid] = useState(false);
 
   const isLineupSelected = selectedConcept === LINEUP_MEDIA.title;
-  const isPumpkinSelected = selectedConcept === 'Pumpkin Patch Octis';
-  const isUndieSelected = selectedConcept === UNDIE_OCTI_MEDIA.title;
-  const currentPumpkin = PUMPKIN_GALLERY_SLIDES[pumpkinSlideIndex];
 
   const floatingItems = FLOATING_THEMED_OCTIS.filter(
     (item) => item.section === 'gallery'
   );
 
-  function handlePrevPumpkin() {
-    setPumpkinSlideIndex((prev) =>
-      prev === 0 ? PUMPKIN_GALLERY_SLIDES.length - 1 : prev - 1
-    );
+  function stepCardSlide(cardId: string, totalSlides: number, delta: number) {
+    setSlideIndices((prev) => {
+      const current = prev[cardId] ?? 0;
+      const next = (current + delta + totalSlides) % totalSlides;
+      return { ...prev, [cardId]: next };
+    });
   }
 
-  function handleNextPumpkin() {
-    setPumpkinSlideIndex((prev) => (prev + 1) % PUMPKIN_GALLERY_SLIDES.length);
+  function scrollGallery(direction: 'left' | 'right') {
+    const el = galleryScrollerRef.current;
+    if (!el) return;
+    const distance = Math.max(320, Math.floor(el.clientWidth * 0.52));
+    el.scrollBy({
+      left: direction === 'left' ? -distance : distance,
+      behavior: 'smooth',
+    });
   }
 
   return (
@@ -116,143 +129,184 @@ export function GallerySection({
             </div>
           </article>
 
-          {/* 2-Column Photo Row: Pumpkin Trio / Glow Pager + Undie Octi Trio */}
-          <div className="grid grid-cols-1 items-stretch gap-6 md:grid-cols-2">
-            {/* Shared Pumpkin Trio + Glowing Pumpkin Card with Left/Right Buttons */}
-            <article className="flex flex-col overflow-hidden rounded-3xl border border-[#F6F7FC]/10 bg-[#101428]">
-              <div className="relative aspect-square w-full overflow-hidden bg-[#070914]">
-                <ResilientImage
-                  src={currentPumpkin.src}
-                  alt={currentPumpkin.alt}
-                  title={currentPumpkin.label}
-                  className="h-full w-full bg-[#070914]"
-                />
+          {/* Scalable Lower Gallery Controls: Carousel Arrows + View All Toggle */}
+          <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
+            <p className="text-xs text-[#A4AEC8] tabular-nums">
+              More photo sets · {GALLERY_PHOTO_CARDS.length} featured
+            </p>
 
-                {/* Clean left/right pager controls */}
-                <button
-                  type="button"
-                  onClick={handlePrevPumpkin}
-                  aria-label="Previous pumpkin Octi photo"
-                  className="absolute left-3 top-1/2 inline-flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-[#F6F7FC]/20 bg-[#070914]/75 text-[#F6F7FC] backdrop-blur-sm transition-colors duration-150 hover:border-[#84F28B] hover:bg-[#070914]"
-                >
-                  <ChevronLeft className="h-5 w-5" aria-hidden="true" />
-                </button>
-                <button
-                  type="button"
-                  onClick={handleNextPumpkin}
-                  aria-label="Next pumpkin Octi photo"
-                  className="absolute right-3 top-1/2 inline-flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-[#F6F7FC]/20 bg-[#070914]/75 text-[#F6F7FC] backdrop-blur-sm transition-colors duration-150 hover:border-[#84F28B] hover:bg-[#070914]"
-                >
-                  <ChevronRight className="h-5 w-5" aria-hidden="true" />
-                </button>
-              </div>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setIsExpandedGrid((prev) => !prev)}
+                className="inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-full border border-[#F6F7FC]/14 bg-[#101428] px-4 py-2 text-xs font-semibold text-[#F6F7FC] whitespace-nowrap shrink-0 transition-colors duration-150 hover:border-[#F6F7FC]/30 hover:bg-[#181E38]"
+              >
+                {isExpandedGrid ? (
+                  <>
+                    <SlidersHorizontal
+                      className="h-3.5 w-3.5 text-[#84F28B]"
+                      aria-hidden="true"
+                    />
+                    <span>Carousel view</span>
+                  </>
+                ) : (
+                  <>
+                    <LayoutGrid
+                      className="h-3.5 w-3.5 text-[#84F28B]"
+                      aria-hidden="true"
+                    />
+                    <span>View all ({GALLERY_PHOTO_CARDS.length})</span>
+                  </>
+                )}
+              </button>
 
-              <div className="flex flex-1 flex-col justify-between p-6">
-                <div>
-                  <p className="text-xs text-[#A4AEC8] tabular-nums">
-                    <span>{currentPumpkin.label}</span>
-                    <span aria-hidden="true" className="mx-2 text-[#F2D27A]">
-                      ·
-                    </span>
-                    <span>
-                      {pumpkinSlideIndex + 1} / {PUMPKIN_GALLERY_SLIDES.length}
-                    </span>
-                  </p>
-                  <h3 className="mt-2 font-display text-xl font-bold text-[#F6F7FC]">
-                    Pumpkin Patch Octis
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#C8D0E4]">
-                    {currentPumpkin.caption}
-                  </p>
-                </div>
-
-                <div className="mt-5 flex items-center justify-between gap-4 border-t border-[#F6F7FC]/8 pt-4">
+              {!isExpandedGrid && (
+                <>
                   <button
                     type="button"
-                    onClick={() => onSelectConcept('Pumpkin Patch Octis')}
-                    className={`inline-flex min-h-[40px] cursor-pointer items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold whitespace-nowrap shrink-0 transition-colors duration-150 ${
-                      isPumpkinSelected
-                        ? 'bg-[#84F28B] text-[#070914]'
-                        : 'bg-[#181E38] text-[#F6F7FC] hover:bg-[#232B4D]'
-                    }`}
+                    onClick={() => scrollGallery('left')}
+                    aria-label="Scroll gallery photos left"
+                    className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[#F6F7FC]/14 bg-[#101428] text-[#F6F7FC] transition-colors duration-150 hover:border-[#F6F7FC]/30 hover:bg-[#181E38]"
                   >
-                    {isPumpkinSelected && (
-                      <Check className="h-3.5 w-3.5" aria-hidden="true" />
-                    )}
-                    <span>
-                      {isPumpkinSelected ? 'Voted for Drop 01' : 'Vote for Pumpkins'}
-                    </span>
+                    <ChevronLeft className="h-4 w-4" aria-hidden="true" />
                   </button>
-
-                  {isPumpkinSelected && (
-                    <button
-                      type="button"
-                      onClick={onJumpToSignup}
-                      className="inline-flex min-h-[40px] cursor-pointer items-center gap-1 text-xs font-semibold text-[#84F28B] whitespace-nowrap shrink-0 hover:underline underline-offset-4"
-                    >
-                      <span>Save vote</span>
-                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                    </button>
-                  )}
-                </div>
-              </div>
-            </article>
-
-            {/* Undie Octi Trio — Happy Thursday Cruiser Ride Special Edition */}
-            <article className="flex flex-col overflow-hidden rounded-3xl border border-[#F6F7FC]/10 bg-[#101428]">
-              <div className="relative aspect-square w-full overflow-hidden bg-[#ECE6E1]">
-                <ResilientImage
-                  src={UNDIE_OCTI_MEDIA.src}
-                  alt={UNDIE_OCTI_MEDIA.alt}
-                  title={UNDIE_OCTI_MEDIA.title}
-                  className="h-full w-full bg-[#ECE6E1]"
-                />
-              </div>
-
-              <div className="flex flex-1 flex-col justify-between p-6">
-                <div>
-                  <p className="text-xs text-[#A4AEC8]">
-                    {UNDIE_OCTI_MEDIA.meta}
-                  </p>
-                  <h3 className="mt-2 font-display text-xl font-bold text-[#F6F7FC]">
-                    {UNDIE_OCTI_MEDIA.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#C8D0E4]">
-                    {UNDIE_OCTI_MEDIA.description}
-                  </p>
-                </div>
-
-                <div className="mt-5 flex items-center justify-between gap-4 border-t border-[#F6F7FC]/8 pt-4">
                   <button
                     type="button"
-                    onClick={() => onSelectConcept(UNDIE_OCTI_MEDIA.title)}
-                    className={`inline-flex min-h-[40px] cursor-pointer items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold whitespace-nowrap shrink-0 transition-colors duration-150 ${
-                      isUndieSelected
-                        ? 'bg-[#84F28B] text-[#070914]'
-                        : 'bg-[#181E38] text-[#F6F7FC] hover:bg-[#232B4D]'
-                    }`}
+                    onClick={() => scrollGallery('right')}
+                    aria-label="Scroll gallery photos right"
+                    className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[#F6F7FC]/14 bg-[#101428] text-[#F6F7FC] transition-colors duration-150 hover:border-[#F6F7FC]/30 hover:bg-[#181E38]"
                   >
-                    {isUndieSelected && (
-                      <Check className="h-3.5 w-3.5" aria-hidden="true" />
-                    )}
-                    <span>
-                      {isUndieSelected ? 'Voted for Drop 01' : 'Vote for Undie Octis'}
-                    </span>
+                    <ChevronRight className="h-4 w-4" aria-hidden="true" />
                   </button>
+                </>
+              )}
+            </div>
+          </div>
 
-                  {isUndieSelected && (
-                    <button
-                      type="button"
-                      onClick={onJumpToSignup}
-                      className="inline-flex min-h-[40px] cursor-pointer items-center gap-1 text-xs font-semibold text-[#84F28B] whitespace-nowrap shrink-0 hover:underline underline-offset-4"
-                    >
-                      <span>Save vote</span>
-                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                    </button>
-                  )}
-                </div>
-              </div>
-            </article>
+          {/* Lower Photo Cards: 2-Up Horizontal Carousel (default) or Full Grid ("View all") */}
+          <div
+            ref={galleryScrollerRef}
+            className={
+              isExpandedGrid
+                ? 'grid grid-cols-1 items-stretch gap-6 md:grid-cols-2 lg:grid-cols-3'
+                : 'flex snap-x snap-mandatory gap-6 overflow-x-auto pb-2'
+            }
+          >
+            {GALLERY_PHOTO_CARDS.map((card) => {
+              const isCardSelected = selectedConcept === card.conceptName;
+              const slides = card.slides;
+              const currentSlideIdx = slideIndices[card.id] ?? 0;
+              const activeSlide = slides ? slides[currentSlideIdx] : null;
+              const displaySrc = activeSlide ? activeSlide.src : card.src;
+              const displayAlt = activeSlide ? activeSlide.alt : card.alt;
+              const displayCaption = activeSlide
+                ? activeSlide.caption
+                : card.description;
+
+              return (
+                <article
+                  key={card.id}
+                  className={`flex flex-col overflow-hidden rounded-3xl border border-[#F6F7FC]/10 bg-[#101428] ${
+                    isExpandedGrid
+                      ? ''
+                      : 'w-[86%] shrink-0 snap-start sm:w-[72%] md:w-[calc(50%-12px)]'
+                  }`}
+                >
+                  <div
+                    className={`relative aspect-square w-full overflow-hidden ${card.surfaceClass}`}
+                  >
+                    <ResilientImage
+                      src={displaySrc}
+                      alt={displayAlt}
+                      title={activeSlide ? activeSlide.label : card.title}
+                      className={`h-full w-full ${card.surfaceClass}`}
+                    />
+
+                    {/* Optional intra-card slide pager (e.g. Pumpkin Lights On <-> Lights Out) */}
+                    {slides && slides.length > 1 && (
+                      <>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            stepCardSlide(card.id, slides.length, -1)
+                          }
+                          aria-label={`Previous ${card.title} photo`}
+                          className="absolute left-3 top-1/2 inline-flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-[#F6F7FC]/20 bg-[#070914]/75 text-[#F6F7FC] backdrop-blur-sm transition-colors duration-150 hover:border-[#84F28B] hover:bg-[#070914]"
+                        >
+                          <ChevronLeft className="h-5 w-5" aria-hidden="true" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            stepCardSlide(card.id, slides.length, 1)
+                          }
+                          aria-label={`Next ${card.title} photo`}
+                          className="absolute right-3 top-1/2 inline-flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-[#F6F7FC]/20 bg-[#070914]/75 text-[#F6F7FC] backdrop-blur-sm transition-colors duration-150 hover:border-[#84F28B] hover:bg-[#070914]"
+                        >
+                          <ChevronRight className="h-5 w-5" aria-hidden="true" />
+                        </button>
+                      </>
+                    )}
+                  </div>
+
+                  <div className="flex flex-1 flex-col justify-between p-6">
+                    <div>
+                      <p className="text-xs text-[#A4AEC8] tabular-nums">
+                        {activeSlide && slides ? (
+                          <>
+                            <span>{activeSlide.label}</span>
+                            <span aria-hidden="true" className="mx-2 text-[#F2D27A]">
+                              ·
+                            </span>
+                            <span>
+                              {currentSlideIdx + 1} / {slides.length}
+                            </span>
+                          </>
+                        ) : (
+                          card.meta
+                        )}
+                      </p>
+                      <h3 className="mt-2 font-display text-xl font-bold text-[#F6F7FC]">
+                        {card.title}
+                      </h3>
+                      <p className="mt-2 text-sm leading-relaxed text-[#C8D0E4]">
+                        {displayCaption}
+                      </p>
+                    </div>
+
+                    <div className="mt-5 flex items-center justify-between gap-4 border-t border-[#F6F7FC]/8 pt-4">
+                      <button
+                        type="button"
+                        onClick={() => onSelectConcept(card.conceptName)}
+                        className={`inline-flex min-h-[40px] cursor-pointer items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold whitespace-nowrap shrink-0 transition-colors duration-150 ${
+                          isCardSelected
+                            ? 'bg-[#84F28B] text-[#070914]'
+                            : 'bg-[#181E38] text-[#F6F7FC] hover:bg-[#232B4D]'
+                        }`}
+                      >
+                        {isCardSelected && (
+                          <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                        )}
+                        <span>
+                          {isCardSelected ? 'Voted for Drop 01' : card.voteLabel}
+                        </span>
+                      </button>
+
+                      {isCardSelected && (
+                        <button
+                          type="button"
+                          onClick={onJumpToSignup}
+                          className="inline-flex min-h-[40px] cursor-pointer items-center gap-1 text-xs font-semibold text-[#84F28B] whitespace-nowrap shrink-0 hover:underline underline-offset-4"
+                        >
+                          <span>Save vote</span>
+                          <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
           </div>
 
           {/* Interactive Drop 01 Next-Form Picker */}
