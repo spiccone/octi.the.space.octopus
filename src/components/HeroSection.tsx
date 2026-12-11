@@ -16,7 +16,7 @@ export function HeroSection({ onJoinClick }: HeroSectionProps) {
       id="top"
       className="relative overflow-hidden px-6 pt-10 pb-24 lg:px-8 lg:pt-14 lg:pb-32"
     >
-      {/* Expansive, painterly cosmic nebula stretching full-width across the hero */}
+      {/* Expansive, rich painterly cosmic nebula stretching full-width across the hero */}
       {showNebula && (
         <div
           aria-hidden="true"
@@ -28,14 +28,14 @@ export function HeroSection({ onJoinClick }: HeroSectionProps) {
             loading="eager"
             referrerPolicy="no-referrer"
             onError={() => setShowNebula(false)}
-            className="h-full w-full object-cover object-center opacity-85"
+            className="h-full w-full object-cover object-center opacity-95"
           />
           <div className="hero-nebula-scrim absolute inset-0" />
         </div>
       )}
 
       <div className="relative z-10 mx-auto flex max-w-[1040px] flex-col items-center text-center">
-        {/* Big Floating Transparent Starry Octi over the luminous painterly nebula */}
+        {/* Big Floating Transparent Starry Octi grounded naturally inside the rich painted nebula */}
         <div className="relative flex w-full max-w-[700px] items-center justify-center py-4 sm:py-8">
           <div className="animate-octi-float relative z-10 w-[86%] max-w-[540px] aspect-[1100/745] select-none">
             <img
@@ -49,19 +49,30 @@ export function HeroSection({ onJoinClick }: HeroSectionProps) {
                   setShowEyesOverlay(false);
                 }
               }}
-              className="h-full w-full object-contain drop-shadow-[0_24px_46px_rgba(5,7,18,0.82)]"
+              className="h-full w-full object-contain"
             />
 
             {showEyesOverlay && (
-              <img
-                src={HERO_OCTI_MODEL.eyesOverlaySrc}
-                alt=""
-                aria-hidden="true"
-                loading="eager"
-                referrerPolicy="no-referrer"
-                onError={() => setShowEyesOverlay(false)}
-                className="animate-octi-eyes pointer-events-none absolute inset-0 h-full w-full object-contain"
-              />
+              <>
+                <img
+                  src={HERO_OCTI_MODEL.eyesOverlaySrc}
+                  alt=""
+                  aria-hidden="true"
+                  loading="eager"
+                  referrerPolicy="no-referrer"
+                  onError={() => setShowEyesOverlay(false)}
+                  className="animate-octi-eyes pointer-events-none absolute inset-0 h-full w-full object-contain"
+                />
+                {/* Soft atmospheric glow cast by Octi's eyes into the surrounding cosmic mist */}
+                <img
+                  src={HERO_OCTI_MODEL.eyesOverlaySrc}
+                  alt=""
+                  aria-hidden="true"
+                  loading="eager"
+                  referrerPolicy="no-referrer"
+                  className="animate-octi-eyes pointer-events-none absolute inset-0 h-full w-full object-contain opacity-40 blur-xl mix-blend-screen"
+                />
+              </>
             )}
           </div>
         </div>

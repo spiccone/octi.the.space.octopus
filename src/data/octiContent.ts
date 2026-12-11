@@ -10,14 +10,14 @@ export interface MakerHighlight {
 }
 
 export const HERO_OCTI_MODEL = {
-  src: '/assets/octi-cosmic-cutout.png',
+  src: '/assets/octi-cosmic-harmonized.png',
   eyesOverlaySrc: '/assets/octi-cosmic-eyes.png',
   fallbackSrc: '/assets/aistudio/Screenshot_2026-12-11_at_10.19.04_AM_4311f149.png',
   alt: 'Star-dusted dark cosmic 3D render of Octi the Space Octopus with smooth dome and slowly color-shifting glowing eyes',
 };
 
 export const HERO_NEBULA_BACKDROP = {
-  src: '/src/assets/images/nebula_painterly_backdrop_1797010341529.jpg',
+  src: '/assets/nebula-deep-vibrant.jpg',
 };
 
 export const ORIGIN_MEDIA = {
