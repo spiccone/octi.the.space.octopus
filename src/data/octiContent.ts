@@ -18,6 +18,16 @@ export interface ThemedRenderSlide {
   softGlowClass: string;
 }
 
+export interface PastOctiColorway {
+  id: string;
+  name: string;
+  swatchClass: string;
+  src: string;
+  alt: string;
+  photoSrc?: string;
+  photoAlt?: string;
+}
+
 export interface PastOctiRender {
   id: string;
   name: string;
@@ -26,6 +36,7 @@ export interface PastOctiRender {
   alt: string;
   photoSrc?: string;
   photoAlt?: string;
+  colorways?: PastOctiColorway[];
 }
 
 export interface PumpkinGallerySlide {
@@ -88,16 +99,33 @@ export const FEATURED_RENDER_SLIDES: ThemedRenderSlide[] = [
   },
 ];
 
-/* Past Octi 3D renders carousel underneath the Origin Story (supports optional real-photo toggle) */
+/* Past Octi 3D renders carousel underneath the Origin Story (supports colorways & real-photo toggle) */
 export const PAST_OCTI_RENDERS: PastOctiRender[] = [
   {
     id: 'past-demon',
     name: 'Demon Octi',
     editionNote: 'Spooky Crew · Curved black horns & mischief',
-    src: '/assets/octi-demon-cutout.png',
-    alt: '3D render of crimson red Demon Octi with glossy curved black horns and dark eyes',
-    photoSrc: '/assets/octi-demon-red-photo.jpg',
-    photoAlt: 'Real 3D-printed red Demon Octi with curved black horns floating against a dark starry backdrop',
+    src: '/assets/octi-demon-blue-cutout.png',
+    alt: '3D render of glowing cyan-blue Demon Octi with glossy curved black horns and dark eyes',
+    colorways: [
+      {
+        id: 'demon-blue',
+        name: 'Blue',
+        swatchClass: 'bg-[#19C4E8]',
+        src: '/assets/octi-demon-blue-cutout.png',
+        alt: '3D render of glowing cyan-blue Demon Octi with glossy curved black horns and dark eyes',
+        photoSrc: '/assets/octi-demon-blue-photo-zoomed.jpg',
+        photoAlt:
+          'Close-up real photo of a glowing cyan-blue 3D-printed Demon Octi with curved black horns against a dark starry backdrop',
+      },
+      {
+        id: 'demon-red',
+        name: 'Red',
+        swatchClass: 'bg-[#A63A32]',
+        src: '/assets/octi-demon-cutout.png',
+        alt: '3D render of crimson red Demon Octi with glossy curved black horns and dark eyes',
+      },
+    ],
   },
   {
     id: 'past-cat',
@@ -213,11 +241,11 @@ export const GALLERY_PHOTO_CARDS: GalleryPhotoCard[] = [
     title: 'Glow Demon Octi',
     conceptName: 'Demon Octi',
     voteLabel: 'Vote for Demon Octi',
-    meta: 'Spooky Crew · Luminous Cyan Variant',
+    meta: 'Spooky Crew · Luminous Blue Print',
     description:
-      'A glowing cyan test print of Demon Octi with curved black horns and jet-black eyes floating in a starry void.',
-    src: '/assets/aistudio/IMG_4458_3_e2bc1a7e.jpg',
-    alt: 'Glowing cyan 3D-printed Demon Octi with curved black horns floating against a dark starry sequined backdrop',
+      'A glowing cyan-blue print of Demon Octi with curved black horns and jet-black eyes floating in a starry void.',
+    src: '/assets/octi-demon-blue-photo-zoomed.jpg',
+    alt: 'Close-up real photo of a glowing cyan-blue 3D-printed Demon Octi with curved black horns floating against a dark starry sequined backdrop',
     surfaceClass: 'bg-[#070914]',
   },
 ];

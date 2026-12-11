@@ -15,6 +15,9 @@ export function PastOctisCarousel({
   const [showingPhotoIds, setShowingPhotoIds] = useState<
     Record<string, boolean>
   >({});
+  const [selectedColorwayIndices, setSelectedColorwayIndices] = useState<
+    Record<string, number>
+  >({});
 
   function scrollByDirection(direction: 'left' | 'right') {
     const el = scrollerRef.current;
@@ -33,6 +36,19 @@ export function PastOctisCarousel({
     }));
   }
 
+  function selectColorway(octiId: string, index: number, hasPhoto: boolean) {
+    setSelectedColorwayIndices((prev) => ({
+      ...prev,
+      [octiId]: index,
+    }));
+    if (!hasPhoto) {
+      setShowingPhotoIds((prev) => ({
+        ...prev,
+        [octiId]: false,
+      }));
+    }
+  }
+
   return (
     <section
       aria-label="Past Octis"
@@ -46,7 +62,8 @@ export function PastOctisCarousel({
               Earlier cosmic forms from the archive.
             </h2>
             <p className="mt-1 text-xs text-[#A4AEC8]">
-              Switch between 3D renders and real print photos wherever available.
+              Tap color swatches or the camera icon to preview print colorways and
+              real photos.
             </p>
           </div>
 
@@ -76,7 +93,22 @@ export function PastOctisCarousel({
         >
           {PAST_OCTI_RENDERS.map((octi) => {
             const isSelected = selectedConcept === octi.name;
-            const hasPhoto = Boolean(octi.photoSrc);
+            const colorways = octi.colorways;
+            const activeColorIdx = selectedColorwayIndices[octi.id] ?? 0;
+            const activeColorway = colorways
+              ? colorways[activeColorIdx] ?? colorways[0]
+              : null;
+
+            const renderSrc = activeColorway ? activeColorway.src : octi.src;
+            const renderAlt = activeColorway ? activeColorway.alt : octi.alt;
+            const photoSrc = activeColorway
+              ? activeColorway.photoSrc
+              : octi.photoSrc;
+            const photoAlt = activeColorway
+              ? activeColorway.photoAlt
+              : octi.photoAlt;
+
+            const hasPhoto = Boolean(photoSrc);
             const isShowingPhoto = hasPhoto && Boolean(showingPhotoIds[octi.id]);
 
             return (
@@ -84,72 +116,131 @@ export function PastOctisCarousel({
                 key={octi.id}
                 className="group flex w-[260px] shrink-0 snap-start flex-col justify-between rounded-2xl border border-[#F6F7FC]/10 bg-[#101428]/75 p-5 transition-colors duration-200 hover:border-[#F6F7FC]/24 sm:w-[300px] lg:w-[calc(33.333%-14px)] lg:min-w-[280px]"
               >
-                <div className="relative h-48 w-full overflow-hidden rounded-xl bg-[#070914]/55 sm:h-52">
-                  {/* 3D Render layer */}
-                  <div
-                    className={`absolute inset-0 flex items-center justify-center p-4 transition-opacity duration-300 ${
-                      isShowingPhoto
-                        ? 'pointer-events-none opacity-0'
-                        : 'opacity-100'
-                    }`}
-                  >
-                    <img
-                      src={octi.src}
-                      alt={octi.alt}
-                      loading="lazy"
-                      referrerPolicy="no-referrer"
-                      className="max-h-full max-w-[82%] select-none object-contain transition-transform duration-300 ease-out group-hover:scale-105"
-                    />
-                  </div>
-
-                  {/* Real Print Photo layer (when available) */}
-                  {octi.photoSrc && (
+                <div>
+                  {/* Unobstructed visual stage (zero overlaid pills) */}
+                  <div className="relative h-48 w-full overflow-hidden rounded-xl bg-[#070914]/55 sm:h-52">
+                    {/* 3D Render layer */}
                     <div
-                      className={`absolute inset-0 transition-opacity duration-300 ${
+                      className={`absolute inset-0 flex items-center justify-center p-4 transition-opacity duration-300 ${
                         isShowingPhoto
-                          ? 'opacity-100'
-                          : 'pointer-events-none opacity-0'
+                          ? 'pointer-events-none opacity-0'
+                          : 'opacity-100'
                       }`}
                     >
                       <img
-                        src={octi.photoSrc}
-                        alt={octi.photoAlt ?? `Real printed photo of ${octi.name}`}
+                        src={renderSrc}
+                        alt={renderAlt}
                         loading="lazy"
                         referrerPolicy="no-referrer"
-                        className="h-full w-full select-none object-cover"
+                        className="max-h-full max-w-[82%] select-none object-contain transition-transform duration-300 ease-out group-hover:scale-105"
                       />
                     </div>
-                  )}
 
-                  {/* Render <-> Real Photo toggle button */}
-                  {hasPhoto && (
-                    <button
-                      type="button"
-                      onClick={() => togglePhotoView(octi.id)}
-                      aria-pressed={isShowingPhoto}
-                      aria-label={
-                        isShowingPhoto
-                          ? `Show 3D render of ${octi.name}`
-                          : `Show real photo of ${octi.name}`
-                      }
-                      className="absolute right-2.5 top-2.5 z-10 inline-flex min-h-[34px] cursor-pointer items-center gap-1.5 rounded-full border border-[#F6F7FC]/20 bg-[#070914]/80 px-3 py-1.5 text-[11px] font-semibold text-[#F6F7FC] backdrop-blur-sm transition-colors duration-150 hover:border-[#84F28B] hover:text-[#84F28B]"
-                    >
-                      {isShowingPhoto ? (
-                        <>
-                          <Box className="h-3.5 w-3.5" aria-hidden="true" />
-                          <span>3D Render</span>
-                        </>
+                    {/* Real Print Photo layer (when active colorway has a photo) */}
+                    {photoSrc && (
+                      <div
+                        className={`absolute inset-0 transition-opacity duration-300 ${
+                          isShowingPhoto
+                            ? 'opacity-100'
+                            : 'pointer-events-none opacity-0'
+                        }`}
+                      >
+                        <img
+                          src={photoSrc}
+                          alt={
+                            photoAlt ?? `Real printed photo of ${octi.name}`
+                          }
+                          loading="lazy"
+                          referrerPolicy="no-referrer"
+                          className="h-full w-full select-none object-cover"
+                        />
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Clean bottom control bar: Colorway circles (left) + Icon-only photo toggle (right) */}
+                  <div className="mt-3 flex min-h-[32px] items-center justify-between gap-2">
+                    <div className="flex items-center gap-2">
+                      {colorways && colorways.length > 1 ? (
+                        <div
+                          className="flex items-center gap-2"
+                          role="group"
+                          aria-label={`${octi.name} colorways`}
+                        >
+                          {colorways.map((cw, idx) => {
+                            const isActiveCw = idx === activeColorIdx;
+                            return (
+                              <button
+                                key={cw.id}
+                                type="button"
+                                onClick={() =>
+                                  selectColorway(
+                                    octi.id,
+                                    idx,
+                                    Boolean(cw.photoSrc)
+                                  )
+                                }
+                                title={`${cw.name} colorway`}
+                                aria-label={`Show ${cw.name} ${octi.name}`}
+                                aria-pressed={isActiveCw}
+                                className={`inline-flex h-6 w-6 cursor-pointer items-center justify-center rounded-full transition-transform duration-150 hover:scale-110 ${
+                                  isActiveCw
+                                    ? 'ring-2 ring-[#F6F7FC] ring-offset-2 ring-offset-[#101428]'
+                                    : 'opacity-75 hover:opacity-100'
+                                }`}
+                              >
+                                <span
+                                  aria-hidden="true"
+                                  className={`h-4 w-4 rounded-full ${cw.swatchClass}`}
+                                />
+                              </button>
+                            );
+                          })}
+                          {activeColorway && (
+                            <span className="ml-0.5 text-[11px] text-[#A4AEC8]">
+                              {activeColorway.name}
+                            </span>
+                          )}
+                        </div>
                       ) : (
-                        <>
-                          <Camera className="h-3.5 w-3.5" aria-hidden="true" />
-                          <span>Real Photo</span>
-                        </>
+                        <span className="text-[11px] text-[#A4AEC8]/70">
+                          3D Render
+                        </span>
                       )}
-                    </button>
-                  )}
+                    </div>
+
+                    {hasPhoto && (
+                      <button
+                        type="button"
+                        onClick={() => togglePhotoView(octi.id)}
+                        title={
+                          isShowingPhoto
+                            ? 'Switch to 3D render'
+                            : 'View real print photo'
+                        }
+                        aria-pressed={isShowingPhoto}
+                        aria-label={
+                          isShowingPhoto
+                            ? `Show 3D render of ${octi.name}`
+                            : `Show real photo of ${octi.name}`
+                        }
+                        className={`inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border transition-colors duration-150 ${
+                          isShowingPhoto
+                            ? 'border-[#84F28B]/60 bg-[#84F28B]/15 text-[#84F28B]'
+                            : 'border-[#F6F7FC]/16 bg-[#181E38] text-[#F6F7FC] hover:border-[#84F28B] hover:text-[#84F28B]'
+                        }`}
+                      >
+                        {isShowingPhoto ? (
+                          <Box className="h-3.5 w-3.5" aria-hidden="true" />
+                        ) : (
+                          <Camera className="h-3.5 w-3.5" aria-hidden="true" />
+                        )}
+                      </button>
+                    )}
+                  </div>
                 </div>
 
-                <div className="mt-4 flex items-end justify-between gap-3 border-t border-[#F6F7FC]/8 pt-4">
+                <div className="mt-3 flex items-end justify-between gap-3 border-t border-[#F6F7FC]/8 pt-4">
                   <div className="min-w-0">
                     <h3 className="font-display text-sm font-bold text-[#F6F7FC]">
                       {octi.name}
