@@ -76,7 +76,7 @@ export const HERO_OCTI_MODEL = {
 };
 
 export const HERO_NEBULA_BACKDROP = {
-  src: '/assets/nebula-deep-vibrant.jpg',
+  src: '/assets/nebula-vector-cosmic.jpg',
 };
 
 /* Featured renders next to the Origin Story (Snowman & Santa only, no "current" label) */
@@ -155,21 +155,24 @@ export const FLOATING_THEMED_OCTIS: FloatingOctiItem[] = [
     id: 'float-snowman-gallery',
     src: '/assets/octi-snowman-cutout.png',
     section: 'gallery',
-    positionClass: 'hidden xl:block absolute left-3 top-28 w-24 2xl:left-8 2xl:w-32 opacity-85',
+    positionClass:
+      'hidden min-[1360px]:block absolute left-[calc((100%-1160px)/4)] top-28 w-20 -translate-x-1/2 2xl:w-28 opacity-85',
     animationClass: 'animate-octi-float-alt',
   },
   {
     id: 'float-santa-gallery',
     src: '/assets/octi-santa-cutout.png',
     section: 'gallery',
-    positionClass: 'hidden xl:block absolute right-3 bottom-24 w-28 2xl:right-8 2xl:w-36 opacity-85',
+    positionClass:
+      'hidden min-[1360px]:block absolute right-[calc((100%-1160px)/4)] bottom-24 w-24 translate-x-1/2 2xl:w-32 opacity-85',
     animationClass: 'animate-octi-float-alt',
   },
   {
     id: 'float-spider-bench',
     src: '/assets/octi-spider-cutout.png',
     section: 'bench',
-    positionClass: 'hidden xl:block absolute left-3 bottom-20 w-24 2xl:left-8 2xl:w-32 opacity-80',
+    positionClass:
+      'hidden min-[1360px]:block absolute left-[calc((100%-1160px)/4)] bottom-20 w-20 -translate-x-1/2 2xl:w-28 opacity-80',
     animationClass: 'animate-octi-float-alt',
   },
 ];

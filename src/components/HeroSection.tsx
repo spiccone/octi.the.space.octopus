@@ -31,6 +31,8 @@ export function HeroSection({ onJoinClick }: HeroSectionProps) {
             className="h-full w-full object-cover object-center opacity-95"
           />
           <div className="hero-nebula-scrim absolute inset-0" />
+          <span className="shooting-star shooting-star-a" />
+          <span className="shooting-star shooting-star-b" />
         </div>
       )}
 

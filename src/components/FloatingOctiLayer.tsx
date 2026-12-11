@@ -19,14 +19,15 @@ export function FloatingOctiLayer({ items }: FloatingOctiLayerProps) {
       className="pointer-events-none absolute inset-0 overflow-hidden"
     >
       {items.map((item) => (
-        <img
-          key={item.id}
-          src={item.src}
-          alt=""
-          loading="lazy"
-          referrerPolicy="no-referrer"
-          className={`select-none object-contain ${item.positionClass} ${item.animationClass}`}
-        />
+        <div key={item.id} className={item.positionClass}>
+          <img
+            src={item.src}
+            alt=""
+            loading="lazy"
+            referrerPolicy="no-referrer"
+            className={`w-full select-none object-contain ${item.animationClass}`}
+          />
+        </div>
       ))}
     </div>
   );
