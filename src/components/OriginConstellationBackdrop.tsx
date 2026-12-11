@@ -14,6 +14,16 @@ export function OriginConstellationBackdrop() {
         strokeMiterlimit={2}
         className="absolute right-[-10%] top-1/2 w-[780px] max-w-[115vw] -translate-y-1/2 select-none lg:right-[-4%] lg:w-[860px]"
       >
+        <defs>
+          <filter id="originEyeSoftGlow" x="-80%" y="-80%" width="260%" height="260%">
+            <feGaussianBlur stdDeviation="16" result="softBlur" />
+            <feMerge>
+              <feMergeNode in="softBlur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
+
         <g transform="matrix(0.904916,0,0,0.73117,0,0)">
           <g transform="matrix(0.960753,0,0,1.18905,-1032.71,-1224.28)">
             {/* Subtle dotted constellation outline of the user's Octi vector */}
@@ -29,28 +39,24 @@ export function OriginConstellationBackdrop() {
               />
             </g>
 
-            {/* Subtle eyes that occasionally blink */}
-            <g transform="matrix(-1,0,0,1,3299.51,0.193015)">
-              <path
-                d="M1455.06,1386.15C1429.64,1383.73 1420.78,1412.94 1437.93,1444.85C1449.72,1466.79 1473.02,1472.52 1481.73,1471.87C1495.17,1470.88 1516.22,1468.54 1513.21,1442.21C1510.72,1420.5 1490.83,1389.57 1455.06,1386.15Z"
-                fill="#84F28B"
-                fillOpacity="0.18"
-                stroke="#F2D27A"
-                strokeOpacity="0.22"
-                strokeWidth="3"
-                className="animate-octi-blink"
-              />
-            </g>
-            <g transform="matrix(1,0,0,1,0.430223,0.193015)">
-              <path
-                d="M1455.06,1386.15C1429.64,1383.73 1420.78,1412.94 1437.93,1444.85C1449.72,1466.79 1473.02,1472.52 1481.73,1471.87C1495.17,1470.88 1516.22,1468.54 1513.21,1442.21C1510.72,1420.5 1490.83,1389.57 1455.06,1386.15Z"
-                fill="#84F28B"
-                fillOpacity="0.18"
-                stroke="#F2D27A"
-                strokeOpacity="0.22"
-                strokeWidth="3"
-                className="animate-octi-blink"
-              />
+            {/* Subtle soft-glowing eyes with zero outline that occasionally blink */}
+            <g filter="url(#originEyeSoftGlow)">
+              <g transform="matrix(-1,0,0,1,3299.51,0.193015)">
+                <path
+                  d="M1455.06,1386.15C1429.64,1383.73 1420.78,1412.94 1437.93,1444.85C1449.72,1466.79 1473.02,1472.52 1481.73,1471.87C1495.17,1470.88 1516.22,1468.54 1513.21,1442.21C1510.72,1420.5 1490.83,1389.57 1455.06,1386.15Z"
+                  fill="#84F28B"
+                  fillOpacity="0.24"
+                  className="animate-octi-blink"
+                />
+              </g>
+              <g transform="matrix(1,0,0,1,0.430223,0.193015)">
+                <path
+                  d="M1455.06,1386.15C1429.64,1383.73 1420.78,1412.94 1437.93,1444.85C1449.72,1466.79 1473.02,1472.52 1481.73,1471.87C1495.17,1470.88 1516.22,1468.54 1513.21,1442.21C1510.72,1420.5 1490.83,1389.57 1455.06,1386.15Z"
+                  fill="#84F28B"
+                  fillOpacity="0.24"
+                  className="animate-octi-blink"
+                />
+              </g>
             </g>
           </g>
         </g>

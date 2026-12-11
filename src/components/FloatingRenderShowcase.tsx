@@ -1,27 +1,47 @@
 import { useEffect, useState } from 'react';
-import { THEMED_RENDER_SLIDES } from '../data/octiContent';
+import { FEATURED_RENDER_SLIDES } from '../data/octiContent';
 
-const SLIDE_INTERVAL_MS = 4500;
+const SLIDE_INTERVAL_MS = 5000;
+const FLOAT_AWAY_MS = 1150;
 
 export function FloatingRenderShowcase() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [exitingIndex, setExitingIndex] = useState<number | null>(null);
+  const [cycleId, setCycleId] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
 
   useEffect(() => {
-    if (isPaused) {
+    if (isPaused || FEATURED_RENDER_SLIDES.length <= 1) {
       return;
     }
 
     const timer = window.setInterval(() => {
       setActiveIndex((prev) => {
         setExitingIndex(prev);
-        return (prev + 1) % THEMED_RENDER_SLIDES.length;
+        setCycleId((c) => c + 1);
+        return (prev + 1) % FEATURED_RENDER_SLIDES.length;
       });
     }, SLIDE_INTERVAL_MS);
 
     return () => window.clearInterval(timer);
   }, [isPaused]);
+
+  useEffect(() => {
+    if (exitingIndex === null) {
+      return;
+    }
+    const clearTimer = window.setTimeout(() => {
+      setExitingIndex(null);
+    }, FLOAT_AWAY_MS);
+
+    return () => window.clearTimeout(clearTimer);
+  }, [exitingIndex, cycleId]);
+
+  const activeSlide = FEATURED_RENDER_SLIDES[activeIndex];
+  const exitingSlide =
+    exitingIndex !== null && exitingIndex !== activeIndex
+      ? FEATURED_RENDER_SLIDES[exitingIndex]
+      : null;
 
   return (
     <div
@@ -29,45 +49,49 @@ export function FloatingRenderShowcase() {
       onMouseLeave={() => setIsPaused(false)}
       className="relative mx-auto flex max-w-[460px] flex-col items-center lg:mx-0"
     >
-      {/* Open cosmic drift stage — pure CSS transitions for silky zero-gravity float-in */}
+      {/* Open cosmic stage: renders zoom in smoothly from space, sway, then float off-screen */}
       <div className="relative flex aspect-square w-full items-center justify-center overflow-visible">
-        {THEMED_RENDER_SLIDES.map((slide, index) => {
-          const isActive = index === activeIndex;
-          const isExiting = index === exitingIndex && !isActive;
+        {/* Departing Octi floating away off-screen */}
+        {exitingSlide && (
+          <div
+            key={`exit-${exitingSlide.id}-${cycleId}`}
+            aria-hidden="true"
+            className="animate-octi-float-away pointer-events-none absolute inset-0 z-0 flex items-center justify-center p-4 sm:p-6"
+          >
+            <img
+              src={exitingSlide.src}
+              alt=""
+              loading="lazy"
+              referrerPolicy="no-referrer"
+              className="max-h-[340px] w-[88%] max-w-[380px] select-none object-contain"
+            />
+          </div>
+        )}
 
-          const stateClasses = isActive
-            ? 'z-10 opacity-100 translate-x-0 translate-y-0 rotate-0 scale-100 transition-all duration-[950ms] ease-[cubic-bezier(0.22,1,0.36,1)]'
-            : isExiting
-              ? 'z-0 opacity-0 -translate-x-14 -translate-y-5 -rotate-6 scale-90 transition-all duration-[950ms] ease-[cubic-bezier(0.22,1,0.36,1)] pointer-events-none'
-              : 'z-0 opacity-0 translate-x-14 translate-y-5 rotate-6 scale-90 transition-none pointer-events-none';
-
-          return (
-            <div
-              key={slide.id}
-              aria-hidden={!isActive}
-              className={`absolute inset-0 flex items-center justify-center p-4 sm:p-6 ${stateClasses}`}
-            >
-              <div
-                aria-hidden="true"
-                className={`pointer-events-none absolute inset-6 rounded-full bg-radial ${slide.softGlowClass} blur-2xl`}
-              />
-              <img
-                src={slide.src}
-                alt={slide.alt}
-                loading="lazy"
-                referrerPolicy="no-referrer"
-                className={`relative z-10 max-h-[340px] w-[88%] max-w-[380px] select-none object-contain ${
-                  isActive ? 'animate-octi-float' : ''
-                }`}
-              />
-            </div>
-          );
-        })}
+        {/* Active Octi zooming smoothly forward into view and gently swaying */}
+        <div
+          key={`enter-${activeSlide.id}-${cycleId}`}
+          className="animate-octi-zoom-in relative z-10 flex h-full w-full items-center justify-center p-4 sm:p-6"
+        >
+          <div
+            aria-hidden="true"
+            className={`pointer-events-none absolute inset-6 rounded-full bg-radial ${activeSlide.softGlowClass} blur-2xl`}
+          />
+          <div className="animate-octi-breath relative z-10 flex w-full items-center justify-center">
+            <img
+              src={activeSlide.src}
+              alt={activeSlide.alt}
+              loading="lazy"
+              referrerPolicy="no-referrer"
+              className="animate-octi-sway max-h-[340px] w-[88%] max-w-[380px] select-none object-contain"
+            />
+          </div>
+        </div>
       </div>
 
-      {/* Quiet, unboxed floating caption synced with whichever Octi drifts in */}
+      {/* Quiet unboxed name caption — no extra "current" badge or buttons */}
       <div className="relative mt-1 min-h-[46px] w-full text-center">
-        {THEMED_RENDER_SLIDES.map((slide, index) => {
+        {FEATURED_RENDER_SLIDES.map((slide, index) => {
           const isActive = index === activeIndex;
           return (
             <div

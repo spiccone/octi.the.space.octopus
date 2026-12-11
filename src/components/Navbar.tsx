@@ -33,10 +33,10 @@ export function Navbar({ onJoinClick }: NavbarProps) {
             Story
           </a>
           <a
-            href="#editions"
+            href="#gallery"
             className="whitespace-nowrap shrink-0 py-1 transition-colors duration-150 hover:text-[#F6F7FC] hover:underline underline-offset-4 decoration-[#84F28B]"
           >
-            Meet the Crew
+            Gallery
           </a>
           <a
             href="#bench"

@@ -1,54 +1,67 @@
-import { Check, ArrowRight } from 'lucide-react';
+import { useState } from 'react';
+import { ArrowRight, Check, ChevronLeft, ChevronRight } from 'lucide-react';
 import {
   FLOATING_THEMED_OCTIS,
-  GLOW_PUMPKIN_MEDIA,
   LINEUP_MEDIA,
-  PUMPKIN_TRIO_MEDIA,
+  PUMPKIN_GALLERY_SLIDES,
+  UNDIE_OCTI_MEDIA,
   UPCOMING_CONCEPTS,
 } from '../data/octiContent';
 import { FloatingOctiLayer } from './FloatingOctiLayer';
 import { ResilientImage } from './ResilientImage';
 
-interface EditionsSectionProps {
+interface GallerySectionProps {
   selectedConcept: string;
   onSelectConcept: (conceptName: string) => void;
   onJumpToSignup: () => void;
 }
 
-export function EditionsSection({
+export function GallerySection({
   selectedConcept,
   onSelectConcept,
   onJumpToSignup,
-}: EditionsSectionProps) {
+}: GallerySectionProps) {
+  const [pumpkinSlideIndex, setPumpkinSlideIndex] = useState(0);
+
   const isLineupSelected = selectedConcept === LINEUP_MEDIA.title;
-  const isPumpkinSelected = selectedConcept === PUMPKIN_TRIO_MEDIA.title;
-  const isGlowSelected = selectedConcept === GLOW_PUMPKIN_MEDIA.title;
+  const isPumpkinSelected = selectedConcept === 'Pumpkin Patch Octis';
+  const isUndieSelected = selectedConcept === UNDIE_OCTI_MEDIA.title;
+  const currentPumpkin = PUMPKIN_GALLERY_SLIDES[pumpkinSlideIndex];
+
   const floatingItems = FLOATING_THEMED_OCTIS.filter(
-    (item) => item.section === 'editions'
+    (item) => item.section === 'gallery'
   );
+
+  function handlePrevPumpkin() {
+    setPumpkinSlideIndex((prev) =>
+      prev === 0 ? PUMPKIN_GALLERY_SLIDES.length - 1 : prev - 1
+    );
+  }
+
+  function handleNextPumpkin() {
+    setPumpkinSlideIndex((prev) => (prev + 1) % PUMPKIN_GALLERY_SLIDES.length);
+  }
 
   return (
     <section
-      id="editions"
+      id="gallery"
       className="relative overflow-hidden border-t border-[#F6F7FC]/8 py-20 lg:py-28"
     >
       <FloatingOctiLayer items={floatingItems} />
       <div className="relative z-10 mx-auto max-w-[1160px] px-6 lg:px-8">
         <div className="max-w-2xl">
-          <p className="text-xs font-medium text-[#84F28B]">
-            Meet the Crew
-          </p>
+          <p className="text-xs font-medium text-[#84F28B]">Gallery</p>
           <h2 className="mt-3 font-display text-[clamp(1.75rem,3.2vw,2.6rem)] font-bold leading-[1.16] tracking-tight text-[#F6F7FC]">
-            One friendly silhouette. Wildly different vibes.
+            Real prints out in the wild.
           </h2>
           <p className="mt-4 text-base leading-[1.68] text-[#C8D0E4]">
-            A peek at the real 3D-printed Octis coming off the bench so far—from
-            classic glow-eyed space pals to seasonal pumpkin and spooky crews.
+            Photos of actual 3D-printed Octis off the bench—from spooky seasonal
+            crews and glow-in-the-dark pumpkins to theme-night specials.
           </p>
         </div>
 
         <div className="mt-12 space-y-6">
-          {/* Panoramic Full-Width Showcase of the 9-Octi Halloween Lineup (uncropped) */}
+          {/* Panoramic Full-Width Showcase of the 9-Octi Spooky Lineup */}
           <article className="overflow-hidden rounded-3xl border border-[#F6F7FC]/10 bg-[#101428]">
             <div className="bg-[#E5E3DE] px-4 py-6 sm:px-8 sm:py-8">
               <ResilientImage
@@ -103,33 +116,60 @@ export function EditionsSection({
             </div>
           </article>
 
-          {/* Two Clean Side-by-Side Square Showcase Cards */}
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-            <article className="group flex flex-col overflow-hidden rounded-3xl border border-[#F6F7FC]/10 bg-[#101428] transition-colors duration-200 hover:border-[#F6F7FC]/22">
-              <ResilientImage
-                src={PUMPKIN_TRIO_MEDIA.src}
-                alt={PUMPKIN_TRIO_MEDIA.alt}
-                title={PUMPKIN_TRIO_MEDIA.title}
-                className="aspect-square w-full bg-[#070914]"
-                imgClassName="transition-transform duration-300 ease-out group-hover:scale-[1.03]"
-              />
+          {/* 2-Column Photo Row: Pumpkin Trio / Glow Pager + Undie Octi Trio */}
+          <div className="grid grid-cols-1 items-stretch gap-6 md:grid-cols-2">
+            {/* Shared Pumpkin Trio + Glowing Pumpkin Card with Left/Right Buttons */}
+            <article className="flex flex-col overflow-hidden rounded-3xl border border-[#F6F7FC]/10 bg-[#101428]">
+              <div className="relative aspect-square w-full overflow-hidden bg-[#070914]">
+                <ResilientImage
+                  src={currentPumpkin.src}
+                  alt={currentPumpkin.alt}
+                  title={currentPumpkin.label}
+                  className="h-full w-full bg-[#070914]"
+                />
+
+                {/* Clean left/right pager controls */}
+                <button
+                  type="button"
+                  onClick={handlePrevPumpkin}
+                  aria-label="Previous pumpkin Octi photo"
+                  className="absolute left-3 top-1/2 inline-flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-[#F6F7FC]/20 bg-[#070914]/75 text-[#F6F7FC] backdrop-blur-sm transition-colors duration-150 hover:border-[#84F28B] hover:bg-[#070914]"
+                >
+                  <ChevronLeft className="h-5 w-5" aria-hidden="true" />
+                </button>
+                <button
+                  type="button"
+                  onClick={handleNextPumpkin}
+                  aria-label="Next pumpkin Octi photo"
+                  className="absolute right-3 top-1/2 inline-flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-[#F6F7FC]/20 bg-[#070914]/75 text-[#F6F7FC] backdrop-blur-sm transition-colors duration-150 hover:border-[#84F28B] hover:bg-[#070914]"
+                >
+                  <ChevronRight className="h-5 w-5" aria-hidden="true" />
+                </button>
+              </div>
+
               <div className="flex flex-1 flex-col justify-between p-6">
                 <div>
-                  <p className="text-xs text-[#A4AEC8]">
-                    {PUMPKIN_TRIO_MEDIA.meta}
+                  <p className="text-xs text-[#A4AEC8] tabular-nums">
+                    <span>{currentPumpkin.label}</span>
+                    <span aria-hidden="true" className="mx-2 text-[#F2D27A]">
+                      ·
+                    </span>
+                    <span>
+                      {pumpkinSlideIndex + 1} / {PUMPKIN_GALLERY_SLIDES.length}
+                    </span>
                   </p>
                   <h3 className="mt-2 font-display text-xl font-bold text-[#F6F7FC]">
-                    {PUMPKIN_TRIO_MEDIA.title}
+                    Pumpkin Patch Octis
                   </h3>
                   <p className="mt-2 text-sm leading-relaxed text-[#C8D0E4]">
-                    {PUMPKIN_TRIO_MEDIA.description}
+                    {currentPumpkin.caption}
                   </p>
                 </div>
 
                 <div className="mt-5 flex items-center justify-between gap-4 border-t border-[#F6F7FC]/8 pt-4">
                   <button
                     type="button"
-                    onClick={() => onSelectConcept(PUMPKIN_TRIO_MEDIA.title)}
+                    onClick={() => onSelectConcept('Pumpkin Patch Octis')}
                     className={`inline-flex min-h-[40px] cursor-pointer items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold whitespace-nowrap shrink-0 transition-colors duration-150 ${
                       isPumpkinSelected
                         ? 'bg-[#84F28B] text-[#070914]'
@@ -140,7 +180,7 @@ export function EditionsSection({
                       <Check className="h-3.5 w-3.5" aria-hidden="true" />
                     )}
                     <span>
-                      {isPumpkinSelected ? 'Voted for Drop 01' : 'Vote for Pumpkin Trio'}
+                      {isPumpkinSelected ? 'Voted for Drop 01' : 'Vote for Pumpkins'}
                     </span>
                   </button>
 
@@ -158,46 +198,49 @@ export function EditionsSection({
               </div>
             </article>
 
-            <article className="group flex flex-col overflow-hidden rounded-3xl border border-[#F6F7FC]/10 bg-[#101428] transition-colors duration-200 hover:border-[#F6F7FC]/22">
-              <ResilientImage
-                src={GLOW_PUMPKIN_MEDIA.src}
-                alt={GLOW_PUMPKIN_MEDIA.alt}
-                title={GLOW_PUMPKIN_MEDIA.title}
-                className="aspect-square w-full bg-[#070914]"
-                imgClassName="transition-transform duration-300 ease-out group-hover:scale-[1.03]"
-              />
+            {/* Undie Octi Trio — Happy Thursday Cruiser Ride Special Edition */}
+            <article className="flex flex-col overflow-hidden rounded-3xl border border-[#F6F7FC]/10 bg-[#101428]">
+              <div className="relative aspect-square w-full overflow-hidden bg-[#ECE6E1]">
+                <ResilientImage
+                  src={UNDIE_OCTI_MEDIA.src}
+                  alt={UNDIE_OCTI_MEDIA.alt}
+                  title={UNDIE_OCTI_MEDIA.title}
+                  className="h-full w-full bg-[#ECE6E1]"
+                />
+              </div>
+
               <div className="flex flex-1 flex-col justify-between p-6">
                 <div>
                   <p className="text-xs text-[#A4AEC8]">
-                    {GLOW_PUMPKIN_MEDIA.meta}
+                    {UNDIE_OCTI_MEDIA.meta}
                   </p>
                   <h3 className="mt-2 font-display text-xl font-bold text-[#F6F7FC]">
-                    {GLOW_PUMPKIN_MEDIA.title}
+                    {UNDIE_OCTI_MEDIA.title}
                   </h3>
                   <p className="mt-2 text-sm leading-relaxed text-[#C8D0E4]">
-                    {GLOW_PUMPKIN_MEDIA.description}
+                    {UNDIE_OCTI_MEDIA.description}
                   </p>
                 </div>
 
                 <div className="mt-5 flex items-center justify-between gap-4 border-t border-[#F6F7FC]/8 pt-4">
                   <button
                     type="button"
-                    onClick={() => onSelectConcept(GLOW_PUMPKIN_MEDIA.title)}
+                    onClick={() => onSelectConcept(UNDIE_OCTI_MEDIA.title)}
                     className={`inline-flex min-h-[40px] cursor-pointer items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold whitespace-nowrap shrink-0 transition-colors duration-150 ${
-                      isGlowSelected
+                      isUndieSelected
                         ? 'bg-[#84F28B] text-[#070914]'
                         : 'bg-[#181E38] text-[#F6F7FC] hover:bg-[#232B4D]'
                     }`}
                   >
-                    {isGlowSelected && (
+                    {isUndieSelected && (
                       <Check className="h-3.5 w-3.5" aria-hidden="true" />
                     )}
                     <span>
-                      {isGlowSelected ? 'Voted for Drop 01' : 'Vote for Glow Editions'}
+                      {isUndieSelected ? 'Voted for Drop 01' : 'Vote for Undie Octis'}
                     </span>
                   </button>
 
-                  {isGlowSelected && (
+                  {isUndieSelected && (
                     <button
                       type="button"
                       onClick={onJumpToSignup}
@@ -212,25 +255,28 @@ export function EditionsSection({
             </article>
           </div>
 
-          {/* Simple, Fun Interactive Next-Form Picker Strip */}
+          {/* Interactive Drop 01 Next-Form Picker */}
           <div className="rounded-3xl border border-[#F6F7FC]/10 bg-[#101428] p-6 sm:p-8">
             <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-              <div>
+              <div className="max-w-xl">
                 <p className="text-xs font-medium text-[#F2D27A]">
                   Help Steer Drop 01
                 </p>
-                <h3 className="mt-1.5 font-display text-xl font-bold text-[#F6F7FC] sm:text-2xl">
+                <h3 className="mt-2 font-display text-2xl font-bold text-[#F6F7FC]">
                   What should Octi become next?
                 </h3>
+                <p className="mt-2 text-sm leading-relaxed text-[#C8D0E4]">
+                  Tap a crew below to pre-fill your Drop List vote—or write in
+                  your own silly Octi idea when you sign up above.
+                </p>
               </div>
+
               <button
                 type="button"
                 onClick={onJumpToSignup}
                 className="inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 text-sm font-semibold text-[#84F28B] whitespace-nowrap shrink-0 hover:underline underline-offset-4"
               >
-                <span>
-                  {selectedConcept ? `Lock in "${selectedConcept}"` : 'Suggest your own idea'}
-                </span>
+                <span>Go to Drop List</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>
@@ -273,3 +319,4 @@ export function EditionsSection({
     </section>
   );
 }
+

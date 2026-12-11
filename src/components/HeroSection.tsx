@@ -37,43 +37,45 @@ export function HeroSection({ onJoinClick }: HeroSectionProps) {
       <div className="relative z-10 mx-auto flex max-w-[1040px] flex-col items-center text-center">
         {/* Big Floating Transparent Starry Octi grounded naturally inside the rich painted nebula */}
         <div className="relative flex w-full max-w-[700px] items-center justify-center py-4 sm:py-8">
-          <div className="animate-octi-float relative z-10 w-[86%] max-w-[540px] aspect-[1100/745] select-none">
-            <img
-              src={imgSrc}
-              alt={HERO_OCTI_MODEL.alt}
-              loading="eager"
-              referrerPolicy="no-referrer"
-              onError={() => {
-                if (imgSrc !== HERO_OCTI_MODEL.fallbackSrc) {
-                  setImgSrc(HERO_OCTI_MODEL.fallbackSrc);
-                  setShowEyesOverlay(false);
-                }
-              }}
-              className="h-full w-full object-contain"
-            />
+          <div className="animate-octi-breath relative z-10 w-[86%] max-w-[540px] aspect-[1100/745] select-none">
+            <div className="animate-octi-sway relative h-full w-full">
+              <img
+                src={imgSrc}
+                alt={HERO_OCTI_MODEL.alt}
+                loading="eager"
+                referrerPolicy="no-referrer"
+                onError={() => {
+                  if (imgSrc !== HERO_OCTI_MODEL.fallbackSrc) {
+                    setImgSrc(HERO_OCTI_MODEL.fallbackSrc);
+                    setShowEyesOverlay(false);
+                  }
+                }}
+                className="h-full w-full object-contain"
+              />
 
-            {showEyesOverlay && (
-              <>
-                <img
-                  src={HERO_OCTI_MODEL.eyesOverlaySrc}
-                  alt=""
-                  aria-hidden="true"
-                  loading="eager"
-                  referrerPolicy="no-referrer"
-                  onError={() => setShowEyesOverlay(false)}
-                  className="animate-octi-eyes pointer-events-none absolute inset-0 h-full w-full object-contain"
-                />
-                {/* Soft atmospheric glow cast by Octi's eyes into the surrounding cosmic mist */}
-                <img
-                  src={HERO_OCTI_MODEL.eyesOverlaySrc}
-                  alt=""
-                  aria-hidden="true"
-                  loading="eager"
-                  referrerPolicy="no-referrer"
-                  className="animate-octi-eyes pointer-events-none absolute inset-0 h-full w-full object-contain opacity-40 blur-xl mix-blend-screen"
-                />
-              </>
-            )}
+              {showEyesOverlay && (
+                <>
+                  <img
+                    src={HERO_OCTI_MODEL.eyesOverlaySrc}
+                    alt=""
+                    aria-hidden="true"
+                    loading="eager"
+                    referrerPolicy="no-referrer"
+                    onError={() => setShowEyesOverlay(false)}
+                    className="animate-octi-eyes pointer-events-none absolute inset-0 h-full w-full object-contain"
+                  />
+                  {/* Soft atmospheric glow cast by Octi's eyes into the surrounding cosmic mist */}
+                  <img
+                    src={HERO_OCTI_MODEL.eyesOverlaySrc}
+                    alt=""
+                    aria-hidden="true"
+                    loading="eager"
+                    referrerPolicy="no-referrer"
+                    className="animate-octi-eyes pointer-events-none absolute inset-0 h-full w-full object-contain opacity-40 blur-xl mix-blend-screen"
+                  />
+                </>
+              )}
+            </div>
           </div>
         </div>
 
@@ -109,10 +111,10 @@ export function HeroSection({ onJoinClick }: HeroSectionProps) {
           </button>
 
           <a
-            href="#editions"
+            href="#gallery"
             className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-medium text-[#F6F7FC] whitespace-nowrap shrink-0 transition-colors duration-150 hover:text-[#84F28B]"
           >
-            <span>Meet the crew</span>
+            <span>Explore gallery</span>
             <ArrowDown className="h-4 w-4 text-[#F2D27A]" aria-hidden="true" />
           </a>
         </div>

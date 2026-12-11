@@ -27,8 +27,8 @@ export function Footer() {
           <a href="#origin" className="transition-colors hover:text-[#F6F7FC]">
             Story
           </a>
-          <a href="#editions" className="transition-colors hover:text-[#F6F7FC]">
-            Meet the Crew
+          <a href="#gallery" className="transition-colors hover:text-[#F6F7FC]">
+            Gallery
           </a>
           <a href="#bench" className="transition-colors hover:text-[#F6F7FC]">
             Print Bed

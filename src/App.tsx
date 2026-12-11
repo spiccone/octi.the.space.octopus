@@ -1,10 +1,11 @@
 import { useRef, useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
-import { OriginStorySection } from './components/OriginStorySection';
-import { EditionsSection } from './components/EditionsSection';
-import { BenchTransitionSection } from './components/BenchTransitionSection';
 import { SignupSection } from './components/SignupSection';
+import { OriginStorySection } from './components/OriginStorySection';
+import { PastOctisCarousel } from './components/PastOctisCarousel';
+import { GallerySection } from './components/GallerySection';
+import { BenchTransitionSection } from './components/BenchTransitionSection';
 import { Footer } from './components/Footer';
 
 export default function App() {
@@ -31,7 +32,11 @@ export default function App() {
           emailInputRef={emailInputRef}
         />
         <OriginStorySection />
-        <EditionsSection
+        <PastOctisCarousel
+          selectedConcept={selectedConcept}
+          onSelectConcept={setSelectedConcept}
+        />
+        <GallerySection
           selectedConcept={selectedConcept}
           onSelectConcept={setSelectedConcept}
           onJumpToSignup={handleJumpToSignup}

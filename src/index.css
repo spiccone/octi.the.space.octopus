@@ -33,48 +33,68 @@
   }
 }
 
-/* Deep cosmic night sky with gentle nebula warmth and crisp starlight */
+/* Organic multi-tile cosmic starfield across the entire page height */
 .starfield-canvas {
   background-color: #070914;
   background-image:
-    radial-gradient(1.5px 1.5px at 8% 12%, rgba(246, 247, 252, 0.55) 50%, transparent 100%),
-    radial-gradient(2px 2px at 22% 24%, rgba(242, 210, 122, 0.5) 50%, transparent 100%),
-    radial-gradient(1.5px 1.5px at 78% 10%, rgba(132, 242, 139, 0.48) 50%, transparent 100%),
-    radial-gradient(1.5px 1.5px at 88% 28%, rgba(246, 247, 252, 0.45) 50%, transparent 100%),
-    radial-gradient(1.2px 1.2px at 42% 38%, rgba(246, 247, 252, 0.3) 50%, transparent 100%),
-    radial-gradient(1.8px 1.8px at 14% 58%, rgba(132, 242, 139, 0.32) 50%, transparent 100%),
-    radial-gradient(1.5px 1.5px at 66% 64%, rgba(242, 210, 122, 0.36) 50%, transparent 100%),
-    radial-gradient(1.4px 1.4px at 91% 78%, rgba(246, 247, 252, 0.4) 50%, transparent 100%),
-    radial-gradient(1.5px 1.5px at 30% 88%, rgba(246, 247, 252, 0.36) 50%, transparent 100%),
-    radial-gradient(900px 540px at 50% 6%, rgba(44, 62, 130, 0.32), transparent 70%),
-    radial-gradient(620px 420px at 80% 42%, rgba(36, 84, 96, 0.14), transparent 70%),
-    radial-gradient(700px 480px at 18% 76%, rgba(54, 48, 114, 0.16), transparent 70%);
+    radial-gradient(2px 2px at 24px 38px, rgba(246, 247, 252, 0.9) 0%, rgba(246, 247, 252, 0.45) 45%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 142px 96px, rgba(246, 247, 252, 0.72) 0%, rgba(246, 247, 252, 0.25) 55%, transparent 100%),
+    radial-gradient(2.4px 2.4px at 268px 54px, rgba(242, 210, 122, 0.85) 0%, rgba(242, 210, 122, 0.35) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 88px 212px, rgba(246, 247, 252, 0.68) 0%, transparent 100%),
+    radial-gradient(2px 2px at 210px 264px, rgba(132, 242, 139, 0.72) 0%, rgba(132, 242, 139, 0.25) 50%, transparent 100%),
+    radial-gradient(1.6px 1.6px at 312px 186px, rgba(246, 247, 252, 0.78) 0%, transparent 100%),
+    radial-gradient(2.2px 2.2px at 64px 310px, rgba(186, 224, 255, 0.82) 0%, rgba(186, 224, 255, 0.3) 50%, transparent 100%),
+    radial-gradient(1.6px 1.6px at 244px 158px, rgba(246, 247, 252, 0.62) 0%, transparent 100%),
+    radial-gradient(2.2px 2.2px at 398px 120px, rgba(242, 210, 122, 0.78) 0%, rgba(242, 210, 122, 0.28) 50%, transparent 100%),
+    radial-gradient(1.8px 1.8px at 468px 340px, rgba(246, 247, 252, 0.8) 0%, transparent 100%),
+    radial-gradient(2.4px 2.4px at 190px 440px, rgba(246, 247, 252, 0.84) 0%, rgba(246, 247, 252, 0.32) 48%, transparent 100%),
+    radial-gradient(1.6px 1.6px at 44px 412px, rgba(186, 224, 255, 0.7) 0%, transparent 100%),
+    radial-gradient(2px 2px at 336px 472px, rgba(246, 247, 252, 0.74) 0%, transparent 100%),
+    radial-gradient(2.6px 2.6px at 118px 156px, rgba(246, 247, 252, 0.92) 0%, rgba(246, 247, 252, 0.38) 45%, transparent 100%);
+  background-size:
+    340px 340px,
+    340px 340px,
+    340px 340px,
+    340px 340px,
+    340px 340px,
+    340px 340px,
+    340px 340px,
+    290px 290px,
+    510px 510px,
+    510px 510px,
+    510px 510px,
+    470px 470px,
+    510px 510px,
+    610px 610px;
+  background-repeat: repeat;
 }
 
-@keyframes octiFloat {
+/* Smooth harmonic zero-gravity rotation (pure pendulum ease, no linear corners) */
+@keyframes octiSway {
   0%, 100% {
-    transform: translate3d(0px, 0px, 0px) rotate(-1.6deg);
-  }
-  25% {
-    transform: translate3d(4px, -9px, 0px) rotate(1.3deg);
+    transform: rotate(-2.5deg);
   }
   50% {
-    transform: translate3d(-2px, -13px, 0px) rotate(2.1deg);
+    transform: rotate(2.5deg);
   }
-  75% {
-    transform: translate3d(-5px, -5px, 0px) rotate(-1.1deg);
+}
+
+/* Subtle decoupled vertical breath paired with octiSway for an organic curve */
+@keyframes octiBreath {
+  0%, 100% {
+    transform: translateY(-4px);
+  }
+  50% {
+    transform: translateY(4px);
   }
 }
 
 @keyframes octiFloatAlt {
   0%, 100% {
-    transform: translate3d(0px, 0px, 0px) rotate(2.2deg);
+    transform: rotate(2.4deg) translateY(-4px);
   }
-  33% {
-    transform: translate3d(-6px, -10px, 0px) rotate(-1.8deg);
-  }
-  66% {
-    transform: translate3d(5px, -6px, 0px) rotate(1.4deg);
+  50% {
+    transform: rotate(-2.4deg) translateY(4px);
   }
 }
 
@@ -85,17 +105,45 @@
   }
   91% {
     transform: scaleY(0.06);
-    opacity: 0.45;
+    opacity: 0.4;
   }
 }
 
-.animate-octi-float {
-  animation: octiFloat 8.5s ease-in-out infinite;
+/* Render showcase: smooth zoom-in from deep space, then float off screen */
+@keyframes octiZoomInFromSpace {
+  0% {
+    opacity: 0;
+    transform: scale(0.35) rotate(-5deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes octiFloatAwayOffscreen {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-125%, -28%, 0) scale(0.84) rotate(-14deg);
+  }
+}
+
+.animate-octi-sway {
+  animation: octiSway 7.4s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-octi-breath {
+  animation: octiBreath 5.7s ease-in-out infinite;
   will-change: transform;
 }
 
 .animate-octi-float-alt {
-  animation: octiFloatAlt 10.5s ease-in-out infinite;
+  animation: octiFloatAlt 9.2s ease-in-out infinite;
   will-change: transform;
 }
 
@@ -103,6 +151,16 @@
   transform-box: fill-box;
   transform-origin: center;
   animation: octiOccasionalBlink 7.6s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-octi-zoom-in {
+  animation: octiZoomInFromSpace 1.05s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.animate-octi-float-away {
+  animation: octiFloatAwayOffscreen 1.15s cubic-bezier(0.4, 0, 0.2, 1) forwards;
   will-change: transform, opacity;
 }
 
@@ -146,28 +204,27 @@
     );
 }
 
-.section-nebula-fade {
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 32%, #000 68%, transparent 100%);
-  mask-image: linear-gradient(to bottom, transparent 0%, #000 32%, #000 68%, transparent 100%);
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 
-  .animate-octi-float,
+  .animate-octi-sway,
+  .animate-octi-breath,
   .animate-octi-float-alt,
   .animate-octi-blink,
   .animate-octi-eyes {
     animation: none;
   }
 
+  .animate-octi-zoom-in,
+  .animate-octi-float-away {
+    animation-duration: 0.2s;
+  }
+
   *,
   *::before,
   *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
 }

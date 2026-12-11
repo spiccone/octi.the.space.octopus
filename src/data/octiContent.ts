@@ -18,10 +18,26 @@ export interface ThemedRenderSlide {
   softGlowClass: string;
 }
 
+export interface PastOctiRender {
+  id: string;
+  name: string;
+  editionNote: string;
+  src: string;
+  alt: string;
+}
+
+export interface PumpkinGallerySlide {
+  id: string;
+  label: string;
+  src: string;
+  alt: string;
+  caption: string;
+}
+
 export interface FloatingOctiItem {
   id: string;
   src: string;
-  section: 'origin' | 'editions' | 'bench';
+  section: 'origin' | 'gallery' | 'bench';
   positionClass: string;
   animationClass: string;
 }
@@ -37,7 +53,8 @@ export const HERO_NEBULA_BACKDROP = {
   src: '/assets/nebula-deep-vibrant.jpg',
 };
 
-export const THEMED_RENDER_SLIDES: ThemedRenderSlide[] = [
+/* Featured renders next to the Origin Story (Snowman & Santa only, no "current" label) */
+export const FEATURED_RENDER_SLIDES: ThemedRenderSlide[] = [
   {
     id: 'snowman',
     name: 'Snowman Octi',
@@ -54,36 +71,45 @@ export const THEMED_RENDER_SLIDES: ThemedRenderSlide[] = [
     alt: '3D render of Santa Octi wearing a red Santa hat, white beard and mustache, and fluffy white cuffs on every tentacle',
     softGlowClass: 'from-[#FF948A]/20 via-[#F2D27A]/8 to-transparent',
   },
+];
+
+/* Past Octi 3D renders carousel underneath the Origin Story */
+export const PAST_OCTI_RENDERS: PastOctiRender[] = [
   {
-    id: 'spider',
-    name: 'Jumping Spider Octi',
-    subtitle: 'Six glossy little eyes & cozy fuzzy-style legs',
-    src: '/assets/octi-spider-cutout.png',
-    alt: '3D render of a cozy brown Jumping Spider Octi with six glossy dark eyes and curved legs',
-    softGlowClass: 'from-[#E2B58D]/24 via-[#A07A5B]/10 to-transparent',
+    id: 'past-cat',
+    name: 'Black Cat Octi',
+    editionNote: 'Spooky Crew · Pointy ears & golden eyes',
+    src: '/assets/octi-cat-cutout.png',
+    alt: '3D render of Black Cat Octi with pointed cat ears and glowing warm golden eyes',
   },
   {
-    id: 'cat',
-    name: 'Black Cat Octi',
-    subtitle: 'Pointy ears & warm moonlit-gold eyes',
-    src: '/assets/octi-cat-cutout.png',
-    alt: '3D render of Black Cat Octi with cute pointed cat ears and glowing warm golden eyes',
-    softGlowClass: 'from-[#F2D27A]/22 via-[#8A94D6]/12 to-transparent',
+    id: 'past-spider',
+    name: 'Jumping Spider Octi',
+    editionNote: 'Spooky Crew · Six glossy spider eyes',
+    src: '/assets/octi-spider-cutout.png',
+    alt: '3D render of a cozy brown Jumping Spider Octi with six glossy dark eyes and curved legs',
+  },
+  {
+    id: 'past-classic',
+    name: 'Classic Space Octi',
+    editionNote: 'Original Form · Starry midnight & glowing eyes',
+    src: '/assets/octi-cosmic-harmonized.png',
+    alt: '3D render of Classic Space Octi dusted with tiny constellations and glowing eyes',
   },
 ];
 
 export const FLOATING_THEMED_OCTIS: FloatingOctiItem[] = [
   {
-    id: 'float-snowman-editions',
+    id: 'float-snowman-gallery',
     src: '/assets/octi-snowman-cutout.png',
-    section: 'editions',
+    section: 'gallery',
     positionClass: 'hidden xl:block absolute left-3 top-28 w-24 2xl:left-8 2xl:w-32 opacity-85',
-    animationClass: 'animate-octi-float',
+    animationClass: 'animate-octi-float-alt',
   },
   {
-    id: 'float-santa-editions',
+    id: 'float-santa-gallery',
     src: '/assets/octi-santa-cutout.png',
-    section: 'editions',
+    section: 'gallery',
     positionClass: 'hidden xl:block absolute right-3 bottom-24 w-28 2xl:right-8 2xl:w-36 opacity-85',
     animationClass: 'animate-octi-float-alt',
   },
@@ -100,27 +126,38 @@ export const LINEUP_MEDIA = {
   src: '/assets/aistudio/HalloweenOcti_af16997f.jpg',
   alt: 'Panoramic lineup of nine 3D-printed Halloween Octi charms including skulls, little devils, black cats, a hooded grim reaper, and multi-eyed spiders',
   title: 'The Spooky Crew',
-  meta: '9 Mini Editions · Skulls, Cats, Devils, Spiders & Reaper',
+  meta: '9 Printed Mini Editions · Skulls, Cats, Devils, Spiders & Reaper',
   description:
     'Same round cosmic friend, nine delightfully mischievous personalities—each topped with a colorful cord loop ready for bags, desks, or rear-view mirrors.',
 };
 
-export const PUMPKIN_TRIO_MEDIA = {
-  src: '/assets/aistudio/IMG_3134_01446a04.jpg',
-  alt: 'Three bright orange 3D-printed Pumpkin Octis with happy, mischievous, and heart-eyed jack-o-lantern faces sitting on a sparkling black starfield',
-  title: 'The Pumpkin Patch Trio',
-  meta: '3 Faces · Happy, Mischievous & Heart-Eyes',
-  description:
-    'Bright orange pumpkin Octis with green cord stems—each sculpted with its own face, from sweet heart-eyes to a sneaky jack-o’-lantern grin.',
-};
+/* Combined Pumpkin Trio + Glowing Pumpkin slides sharing one Gallery card */
+export const PUMPKIN_GALLERY_SLIDES: PumpkinGallerySlide[] = [
+  {
+    id: 'pumpkin-trio',
+    label: 'Lights On · The Trio',
+    src: '/assets/aistudio/IMG_3134_01446a04.jpg',
+    alt: 'Three bright orange 3D-printed Pumpkin Octis with happy, mischievous, and heart-eyed jack-o-lantern faces sitting on a sparkling black starfield',
+    caption:
+      'Three orange pumpkin Octis with green cord stems—happy, mischievous, and heart-eyed.',
+  },
+  {
+    id: 'pumpkin-glow',
+    label: 'Lights Out · Glowing',
+    src: '/assets/aistudio/IMG_3197_ec69f606.jpg',
+    alt: 'Pumpkin Octi figurine glowing warm orange from within against a dark starry sky',
+    caption:
+      'Flip the lights off and the carved jack-o’-lantern grin shines warmly in the dark.',
+  },
+];
 
-export const GLOW_PUMPKIN_MEDIA = {
-  src: '/assets/aistudio/IMG_3197_ec69f606.jpg',
-  alt: 'Pumpkin Octi figurine glowing warm orange from within against a dark starry sky',
-  title: 'Built to Glow in the Dark',
-  meta: 'Light-Up & Glow Editions · Night-Sky Ready',
+export const UNDIE_OCTI_MEDIA = {
+  src: '/assets/undie-octi-clean.jpg',
+  alt: 'Three sparkly black 3D-printed Undie Octi figurines with metallic purple, teal, and blush-pink criss-cross straps and pastel eyes sitting side by side',
+  title: 'Undie Octi Trio',
+  meta: 'Special Edition · Happy Thursday Cruiser Ride',
   description:
-    'Whether it’s Classic Octi’s phosphor-green eyes or a glowing jack-o’-lantern smirk, these little guys really come alive once the lights go down.',
+    'Made for lingerie night on the Happy Thursday cruiser ride—sparkly black prints dressed up in metallic purple, teal, and blush straps.',
 };
 
 export const PRINT_BED_MEDIA = {
@@ -133,7 +170,8 @@ export const EARLY_HANDHELD_MEDIA = {
   src: '/assets/aistudio/IMG_3053_3c3ff57e.jpg',
   alt: 'One of the earliest 3D-printed black Space Octis with glowing green eyes and an early braided lime cord',
   title: 'One of the very first prints',
-  caption: 'Early test run with the original braided string—the hanging cords have evolved since then.',
+  caption:
+    'Early test run with the original braided string—the hanging cords have evolved since then.',
 };
 
 export const UPCOMING_CONCEPTS: UpcomingConcept[] = [
