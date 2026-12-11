@@ -1,5 +1,6 @@
 import { useEffect, useState, type FormEvent, type RefObject } from 'react';
 import { AlertCircle, CheckCircle2, RotateCcw } from 'lucide-react';
+import { HERO_NEBULA_BACKDROP } from '../data/octiContent';
 
 const STORAGE_KEY = 'octi_drop_waitlist_v1';
 
@@ -126,10 +127,23 @@ export function SignupSection({
   return (
     <section
       id="signup"
-      className="border-t border-[#F6F7FC]/8 py-20 lg:py-28"
+      className="relative overflow-hidden border-t border-[#F6F7FC]/8 py-20 lg:py-28"
     >
-      <div className="mx-auto max-w-[1160px] px-6 lg:px-8">
-        <div className="mx-auto max-w-2xl rounded-3xl border border-[#F6F7FC]/12 bg-[#101428] p-8 sm:p-10 lg:p-12">
+      <div
+        aria-hidden="true"
+        className="section-nebula-fade pointer-events-none absolute inset-0 overflow-hidden opacity-25"
+      >
+        <img
+          src={HERO_NEBULA_BACKDROP.src}
+          alt=""
+          loading="lazy"
+          referrerPolicy="no-referrer"
+          className="h-full w-full scale-110 rotate-180 object-cover object-center"
+        />
+      </div>
+
+      <div className="relative z-10 mx-auto max-w-[1160px] px-6 lg:px-8">
+        <div className="mx-auto max-w-2xl rounded-3xl border border-[#F6F7FC]/14 bg-[#101428]/90 p-8 backdrop-blur-sm sm:p-10 lg:p-12">
           <p className="text-xs font-medium text-[#F2D27A]">
             Drop 01 Waitlist
           </p>

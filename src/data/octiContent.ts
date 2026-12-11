@@ -16,6 +16,10 @@ export const HERO_OCTI_MODEL = {
   alt: 'Star-dusted dark cosmic 3D render of Octi the Space Octopus with smooth dome and slowly color-shifting glowing eyes',
 };
 
+export const HERO_NEBULA_BACKDROP = {
+  src: '/src/assets/images/nebula_painterly_backdrop_1797010341529.jpg',
+};
+
 export const ORIGIN_MEDIA = {
   src: '/assets/aistudio/IMG_3053_3c3ff57e.jpg',
   alt: 'Classic matte-black 3D-printed Octi the Space Octopus with glowing green eyes and braided lime cord held in front of a constellation star map',
