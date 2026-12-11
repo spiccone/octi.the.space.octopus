@@ -33,6 +33,12 @@ export function Footer() {
           <a href="#bench" className="transition-colors hover:text-[#F6F7FC]">
             Print Bed
           </a>
+          <a
+            href="mailto:info@octi.space"
+            className="transition-colors hover:text-[#84F28B]"
+          >
+            info@octi.space
+          </a>
           <span aria-hidden="true" className="text-[#F6F7FC]/20">
             |
           </span>
