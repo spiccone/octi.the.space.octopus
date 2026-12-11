@@ -21,6 +21,9 @@ export function Footer() {
           aria-label="Footer"
           className="flex flex-wrap items-center gap-6 text-xs text-[#A4AEC8]"
         >
+          <a href="#signup" className="transition-colors hover:text-[#F6F7FC]">
+            Drop List
+          </a>
           <a href="#origin" className="transition-colors hover:text-[#F6F7FC]">
             Story
           </a>
@@ -29,9 +32,6 @@ export function Footer() {
           </a>
           <a href="#bench" className="transition-colors hover:text-[#F6F7FC]">
             Print Bed
-          </a>
-          <a href="#signup" className="transition-colors hover:text-[#F6F7FC]">
-            Drop List
           </a>
           <span aria-hidden="true" className="text-[#F6F7FC]/20">
             |

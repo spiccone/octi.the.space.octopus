@@ -26,6 +26,10 @@ export default function App() {
       <Navbar onJoinClick={handleJumpToSignup} />
       <main>
         <HeroSection onJoinClick={handleJumpToSignup} />
+        <SignupSection
+          selectedConcept={selectedConcept}
+          emailInputRef={emailInputRef}
+        />
         <OriginStorySection />
         <EditionsSection
           selectedConcept={selectedConcept}
@@ -33,10 +37,6 @@ export default function App() {
           onJumpToSignup={handleJumpToSignup}
         />
         <BenchTransitionSection />
-        <SignupSection
-          selectedConcept={selectedConcept}
-          emailInputRef={emailInputRef}
-        />
       </main>
       <Footer />
     </div>

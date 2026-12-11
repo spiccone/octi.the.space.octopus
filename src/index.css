@@ -53,16 +53,57 @@
 
 @keyframes octiFloat {
   0%, 100% {
-    transform: translateY(0px);
+    transform: translate3d(0px, 0px, 0px) rotate(-1.6deg);
+  }
+  25% {
+    transform: translate3d(4px, -9px, 0px) rotate(1.3deg);
   }
   50% {
-    transform: translateY(-10px);
+    transform: translate3d(-2px, -13px, 0px) rotate(2.1deg);
+  }
+  75% {
+    transform: translate3d(-5px, -5px, 0px) rotate(-1.1deg);
+  }
+}
+
+@keyframes octiFloatAlt {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0px) rotate(2.2deg);
+  }
+  33% {
+    transform: translate3d(-6px, -10px, 0px) rotate(-1.8deg);
+  }
+  66% {
+    transform: translate3d(5px, -6px, 0px) rotate(1.4deg);
+  }
+}
+
+@keyframes octiOccasionalBlink {
+  0%, 88%, 94%, 100% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+  91% {
+    transform: scaleY(0.06);
+    opacity: 0.45;
   }
 }
 
 .animate-octi-float {
-  animation: octiFloat 5.6s ease-in-out infinite;
+  animation: octiFloat 8.5s ease-in-out infinite;
   will-change: transform;
+}
+
+.animate-octi-float-alt {
+  animation: octiFloatAlt 10.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-octi-blink {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: octiOccasionalBlink 7.6s ease-in-out infinite;
+  will-change: transform, opacity;
 }
 
 @keyframes octiEyeHueShift {
@@ -116,6 +157,8 @@
   }
 
   .animate-octi-float,
+  .animate-octi-float-alt,
+  .animate-octi-blink,
   .animate-octi-eyes {
     animation: none;
   }

@@ -21,6 +21,12 @@ export function Navbar({ onJoinClick }: NavbarProps) {
           className="hidden md:flex items-center gap-7 text-sm font-medium text-[#A4AEC8]"
         >
           <a
+            href="#signup"
+            className="whitespace-nowrap shrink-0 py-1 transition-colors duration-150 hover:text-[#F6F7FC] hover:underline underline-offset-4 decoration-[#84F28B]"
+          >
+            Drop List
+          </a>
+          <a
             href="#origin"
             className="whitespace-nowrap shrink-0 py-1 transition-colors duration-150 hover:text-[#F6F7FC] hover:underline underline-offset-4 decoration-[#84F28B]"
           >
@@ -37,12 +43,6 @@ export function Navbar({ onJoinClick }: NavbarProps) {
             className="whitespace-nowrap shrink-0 py-1 transition-colors duration-150 hover:text-[#F6F7FC] hover:underline underline-offset-4 decoration-[#84F28B]"
           >
             Print Bed
-          </a>
-          <a
-            href="#signup"
-            className="whitespace-nowrap shrink-0 py-1 transition-colors duration-150 hover:text-[#F6F7FC] hover:underline underline-offset-4 decoration-[#84F28B]"
-          >
-            Drop List
           </a>
         </nav>
 

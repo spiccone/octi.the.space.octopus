@@ -9,6 +9,23 @@ export interface MakerHighlight {
   body: string;
 }
 
+export interface ThemedRenderSlide {
+  id: string;
+  name: string;
+  subtitle: string;
+  src: string;
+  alt: string;
+  softGlowClass: string;
+}
+
+export interface FloatingOctiItem {
+  id: string;
+  src: string;
+  section: 'origin' | 'editions' | 'bench';
+  positionClass: string;
+  animationClass: string;
+}
+
 export const HERO_OCTI_MODEL = {
   src: '/assets/octi-cosmic-harmonized.png',
   eyesOverlaySrc: '/assets/octi-cosmic-eyes.png',
@@ -20,11 +37,64 @@ export const HERO_NEBULA_BACKDROP = {
   src: '/assets/nebula-deep-vibrant.jpg',
 };
 
-export const ORIGIN_MEDIA = {
-  src: '/assets/aistudio/IMG_3053_3c3ff57e.jpg',
-  alt: 'Classic matte-black 3D-printed Octi the Space Octopus with glowing green eyes and braided lime cord held in front of a constellation star map',
-  caption: 'Classic Space Octi · Glow-in-the-dark eyes & braided hanging cord',
-};
+export const THEMED_RENDER_SLIDES: ThemedRenderSlide[] = [
+  {
+    id: 'snowman',
+    name: 'Snowman Octi',
+    subtitle: 'Blue beanie, carrot nose & mittens on every tentacle',
+    src: '/assets/octi-snowman-cutout.png',
+    alt: '3D render of Snowman Octi wearing a knit blue beanie, scarf, carrot nose, and tiny blue mittens on each tentacle',
+    softGlowClass: 'from-[#9BC8FF]/20 via-[#74B3E8]/8 to-transparent',
+  },
+  {
+    id: 'santa',
+    name: 'Santa Octi',
+    subtitle: 'Curled mustache, holiday hat & tiny white cuffs',
+    src: '/assets/octi-santa-cutout.png',
+    alt: '3D render of Santa Octi wearing a red Santa hat, white beard and mustache, and fluffy white cuffs on every tentacle',
+    softGlowClass: 'from-[#FF948A]/20 via-[#F2D27A]/8 to-transparent',
+  },
+  {
+    id: 'spider',
+    name: 'Jumping Spider Octi',
+    subtitle: 'Six glossy little eyes & cozy fuzzy-style legs',
+    src: '/assets/octi-spider-cutout.png',
+    alt: '3D render of a cozy brown Jumping Spider Octi with six glossy dark eyes and curved legs',
+    softGlowClass: 'from-[#E2B58D]/24 via-[#A07A5B]/10 to-transparent',
+  },
+  {
+    id: 'cat',
+    name: 'Black Cat Octi',
+    subtitle: 'Pointy ears & warm moonlit-gold eyes',
+    src: '/assets/octi-cat-cutout.png',
+    alt: '3D render of Black Cat Octi with cute pointed cat ears and glowing warm golden eyes',
+    softGlowClass: 'from-[#F2D27A]/22 via-[#8A94D6]/12 to-transparent',
+  },
+];
+
+export const FLOATING_THEMED_OCTIS: FloatingOctiItem[] = [
+  {
+    id: 'float-snowman-editions',
+    src: '/assets/octi-snowman-cutout.png',
+    section: 'editions',
+    positionClass: 'hidden xl:block absolute left-3 top-28 w-24 2xl:left-8 2xl:w-32 opacity-85',
+    animationClass: 'animate-octi-float',
+  },
+  {
+    id: 'float-santa-editions',
+    src: '/assets/octi-santa-cutout.png',
+    section: 'editions',
+    positionClass: 'hidden xl:block absolute right-3 bottom-24 w-28 2xl:right-8 2xl:w-36 opacity-85',
+    animationClass: 'animate-octi-float-alt',
+  },
+  {
+    id: 'float-spider-bench',
+    src: '/assets/octi-spider-cutout.png',
+    section: 'bench',
+    positionClass: 'hidden xl:block absolute left-3 bottom-20 w-24 2xl:left-8 2xl:w-32 opacity-80',
+    animationClass: 'animate-octi-float-alt',
+  },
+];
 
 export const LINEUP_MEDIA = {
   src: '/assets/aistudio/HalloweenOcti_af16997f.jpg',
@@ -59,21 +129,28 @@ export const PRINT_BED_MEDIA = {
   caption: 'Twenty Classic Space Octis fresh off the print bed',
 };
 
+export const EARLY_HANDHELD_MEDIA = {
+  src: '/assets/aistudio/IMG_3053_3c3ff57e.jpg',
+  alt: 'One of the earliest 3D-printed black Space Octis with glowing green eyes and an early braided lime cord',
+  title: 'One of the very first prints',
+  caption: 'Early test run with the original braided string—the hanging cords have evolved since then.',
+};
+
 export const UPCOMING_CONCEPTS: UpcomingConcept[] = [
   {
     id: 'classic-glow',
     label: 'Classic Glow-Eye Octi',
-    note: 'Matte black with glowing green eyes and a hanging cord.',
+    note: 'Matte black with glowing green eyes and updated hanging loop.',
+  },
+  {
+    id: 'holiday-winter',
+    label: 'Snowman & Santa Octi',
+    note: 'Tiny mittens, pom-pom beanies, and festive cosmic beards.',
   },
   {
     id: 'spooky-crew',
-    label: 'Skulls, Cats & Spooky Crew',
-    note: 'Hooded reapers, tiny devils, black cats, and spiders.',
-  },
-  {
-    id: 'pumpkin-patch',
-    label: 'Glowing Pumpkin Trio',
-    note: 'Happy, sneaky, and heart-eyed pumpkin pals.',
+    label: 'Cats, Spiders & Spooky Crew',
+    note: 'Pointy cat ears, jumping spiders, hooded reapers, and pumpkins.',
   },
   {
     id: 'silly-things',
@@ -85,7 +162,7 @@ export const UPCOMING_CONCEPTS: UpcomingConcept[] = [
 export const MAKER_HIGHLIGHTS: MakerHighlight[] = [
   {
     title: 'Small batches off my own printers',
-    body: 'Printed in neat rows right at home, inspected one by one, and strung with cords by hand.',
+    body: 'Printed in neat rows right at home, inspected one by one, and finished with updated cords by hand.',
   },
   {
     title: 'Palm-sized charms & desk buddies',

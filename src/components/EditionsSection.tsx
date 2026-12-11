@@ -1,10 +1,12 @@
 import { Check, ArrowRight } from 'lucide-react';
 import {
+  FLOATING_THEMED_OCTIS,
   GLOW_PUMPKIN_MEDIA,
   LINEUP_MEDIA,
   PUMPKIN_TRIO_MEDIA,
   UPCOMING_CONCEPTS,
 } from '../data/octiContent';
+import { FloatingOctiLayer } from './FloatingOctiLayer';
 import { ResilientImage } from './ResilientImage';
 
 interface EditionsSectionProps {
@@ -21,13 +23,17 @@ export function EditionsSection({
   const isLineupSelected = selectedConcept === LINEUP_MEDIA.title;
   const isPumpkinSelected = selectedConcept === PUMPKIN_TRIO_MEDIA.title;
   const isGlowSelected = selectedConcept === GLOW_PUMPKIN_MEDIA.title;
+  const floatingItems = FLOATING_THEMED_OCTIS.filter(
+    (item) => item.section === 'editions'
+  );
 
   return (
     <section
       id="editions"
-      className="border-t border-[#F6F7FC]/8 py-20 lg:py-28"
+      className="relative overflow-hidden border-t border-[#F6F7FC]/8 py-20 lg:py-28"
     >
-      <div className="mx-auto max-w-[1160px] px-6 lg:px-8">
+      <FloatingOctiLayer items={floatingItems} />
+      <div className="relative z-10 mx-auto max-w-[1160px] px-6 lg:px-8">
         <div className="max-w-2xl">
           <p className="text-xs font-medium text-[#84F28B]">
             Meet the Crew

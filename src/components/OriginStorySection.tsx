@@ -1,28 +1,25 @@
-import { ORIGIN_MEDIA } from '../data/octiContent';
-import { ResilientImage } from './ResilientImage';
+import { FLOATING_THEMED_OCTIS } from '../data/octiContent';
+import { FloatingOctiLayer } from './FloatingOctiLayer';
+import { FloatingRenderShowcase } from './FloatingRenderShowcase';
+import { OriginConstellationBackdrop } from './OriginConstellationBackdrop';
 
 export function OriginStorySection() {
+  const floatingItems = FLOATING_THEMED_OCTIS.filter(
+    (item) => item.section === 'origin'
+  );
+
   return (
     <section
       id="origin"
-      className="border-t border-[#F6F7FC]/8 py-20 lg:py-28"
+      className="relative overflow-hidden border-t border-[#F6F7FC]/8 py-20 lg:py-28"
     >
-      <div className="mx-auto max-w-[1160px] px-6 lg:px-8">
+      <OriginConstellationBackdrop />
+      <FloatingOctiLayer items={floatingItems} />
+
+      <div className="relative z-10 mx-auto max-w-[1160px] px-6 lg:px-8">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5">
-            <figure className="mx-auto max-w-[460px] lg:mx-0">
-              <div className="overflow-hidden rounded-3xl border border-[#F6F7FC]/12 bg-[#101428]">
-                <ResilientImage
-                  src={ORIGIN_MEDIA.src}
-                  alt={ORIGIN_MEDIA.alt}
-                  title="Classic Space Octi"
-                  className="aspect-square w-full bg-[#070914]"
-                />
-              </div>
-              <figcaption className="mt-3 text-xs text-[#A4AEC8]">
-                {ORIGIN_MEDIA.caption}
-              </figcaption>
-            </figure>
+            <FloatingRenderShowcase />
           </div>
 
           <div className="lg:col-span-7">
@@ -45,8 +42,8 @@ export function OriginStorySection() {
                 Which sounds deeply serious… until you realize what that really
                 means. If a space octopus encompasses the entire universe, he
                 doesn&apos;t just hold galaxies and starlight. He also holds
-                glowing pumpkins, sneaky little black cats, spooky skull hoods,
-                and every silly idea that makes people grin.
+                tiny snowman mittens, Santa beards, six-eyed jumping spiders,
+                sneaky black cats, and every silly idea that makes people grin.
               </p>
             </div>
 
