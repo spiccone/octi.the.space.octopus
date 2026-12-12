@@ -26,7 +26,7 @@ export function Navbar({ onJoinClick }: NavbarProps) {
               <a
                 key={link.href}
                 href={link.href}
-                className="whitespace-nowrap shrink-0 py-1 transition-colors duration-150 hover:text-[#F6F7FC] hover:underline underline-offset-4 decoration-[#84F28B]"
+                className="whitespace-nowrap shrink-0 py-1 transition-colors duration-150 hover:text-[#F6F7FC] hover:underline underline-offset-4 decoration-glow"
               >
                 {link.label}
               </a>
@@ -36,7 +36,7 @@ export function Navbar({ onJoinClick }: NavbarProps) {
           <button
             type="button"
             onClick={onJoinClick}
-            className="min-h-[40px] cursor-pointer rounded-full bg-[#84F28B] px-5 py-2 text-sm font-semibold text-[#070914] whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-[#9DF7A3]"
+            className="min-h-[40px] cursor-pointer rounded-full bg-glow px-5 py-2 text-sm font-semibold text-[#070914] whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-glow-hover"
           >
             Join Drop List
           </button>

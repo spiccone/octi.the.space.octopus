@@ -97,7 +97,7 @@ export function HeroSection({ onJoinClick }: HeroSectionProps) {
             ✦
           </span>
           <span>Cosmic Earrings</span>
-          <span aria-hidden="true" className="mx-2 text-[#84F28B]">
+          <span aria-hidden="true" className="mx-2 text-glow">
             ✦
           </span>
           <span>Handmade with Love</span>
@@ -118,14 +118,14 @@ export function HeroSection({ onJoinClick }: HeroSectionProps) {
           <button
             type="button"
             onClick={onJoinClick}
-            className="min-h-[48px] cursor-pointer rounded-full bg-[#84F28B] px-7 py-3 text-sm font-semibold text-[#070914] whitespace-nowrap shrink-0 shadow-[0_8px_28px_rgba(7,9,20,0.55)] transition-colors duration-150 hover:bg-[#9DF7A3]"
+            className="min-h-[48px] cursor-pointer rounded-full bg-glow px-7 py-3 text-sm font-semibold text-[#070914] whitespace-nowrap shrink-0 shadow-[0_8px_28px_rgba(7,9,20,0.55)] transition-colors duration-150 hover:bg-glow-hover"
           >
             Get Notified for Drop 01
           </button>
 
           <a
             href="#gallery"
-            className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-medium text-[#F6F7FC] whitespace-nowrap shrink-0 transition-colors duration-150 hover:text-[#84F28B]"
+            className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-medium text-[#F6F7FC] whitespace-nowrap shrink-0 transition-colors duration-150 hover:text-glow"
           >
             <span>Explore gallery</span>
             <ArrowDown className="h-4 w-4 text-[#F2D27A]" aria-hidden="true" />

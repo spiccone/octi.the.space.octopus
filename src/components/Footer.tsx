@@ -33,7 +33,7 @@ export function Footer() {
           ))}
           <a
             href={`mailto:${CONTACT_EMAIL}`}
-            className="transition-colors hover:text-[#84F28B]"
+            className="transition-colors hover:text-glow"
           >
             {CONTACT_EMAIL}
           </a>

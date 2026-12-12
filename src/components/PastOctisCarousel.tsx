@@ -229,8 +229,8 @@ export function PastOctisCarousel({
                         }
                         className={`inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border transition-colors duration-150 ${
                           isShowingPhoto
-                            ? 'border-[#84F28B]/60 bg-[#84F28B]/15 text-[#84F28B]'
-                            : 'border-[#F6F7FC]/16 bg-[#181E38] text-[#F6F7FC] hover:border-[#84F28B] hover:text-[#84F28B]'
+                            ? 'border-glow/60 bg-glow/15 text-glow'
+                            : 'border-[#F6F7FC]/16 bg-[#181E38] text-[#F6F7FC] hover:border-glow hover:text-glow'
                         }`}
                       >
                         {isShowingPhoto ? (
@@ -259,7 +259,7 @@ export function PastOctisCarousel({
                     aria-label={`Vote to bring back ${octi.name}`}
                     className={`inline-flex min-h-[36px] cursor-pointer items-center gap-1 rounded-full px-3 py-1.5 text-xs font-semibold whitespace-nowrap shrink-0 transition-colors duration-150 ${
                       isSelected
-                        ? 'bg-[#84F28B] text-[#070914]'
+                        ? 'bg-glow text-[#070914]'
                         : 'bg-[#181E38] text-[#F6F7FC] hover:bg-[#232B4D]'
                     }`}
                   >

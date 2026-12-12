@@ -38,7 +38,7 @@ export class ErrorBoundary extends Component<
             <button
               type="button"
               onClick={() => window.location.reload()}
-              className="mt-6 inline-flex min-h-[42px] cursor-pointer items-center justify-center rounded-full bg-[#84F28B] px-6 py-2.5 text-sm font-semibold text-[#070914] transition-opacity hover:opacity-90"
+              className="mt-6 inline-flex min-h-[42px] cursor-pointer items-center justify-center rounded-full bg-glow px-6 py-2.5 text-sm font-semibold text-[#070914] transition-opacity hover:opacity-90"
             >
               Reload page
             </button>

@@ -35,7 +35,7 @@ export function ResilientImage({
           viewBox="0 0 72 72"
           fill="none"
           aria-hidden="true"
-          className="mb-4 text-[#82EC88]/80"
+          className="mb-4 text-glow/80"
         >
           <circle cx="36" cy="26" r="10" stroke="currentColor" strokeWidth="1.5" />
           <path

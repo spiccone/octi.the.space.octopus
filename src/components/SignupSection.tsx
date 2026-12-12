@@ -307,7 +307,7 @@ export function SignupSection({
                   className={`flex flex-col gap-2 rounded-2xl border bg-[#070914] p-2 transition-colors duration-150 sm:flex-row sm:items-center sm:rounded-full ${
                     error
                       ? 'border-[#F87171]'
-                      : 'border-[#F6F7FC]/16 focus-within:border-[#84F28B]'
+                      : 'border-[#F6F7FC]/16 focus-within:border-glow'
                   }`}
                 >
                   <input
@@ -329,7 +329,7 @@ export function SignupSection({
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="min-h-[44px] cursor-pointer rounded-full bg-[#84F28B] px-7 py-2.5 text-sm font-semibold text-[#070914] whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-[#9DF7A3] disabled:cursor-not-allowed disabled:opacity-65"
+                    className="min-h-[44px] cursor-pointer rounded-full bg-glow px-7 py-2.5 text-sm font-semibold text-[#070914] whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-glow-hover disabled:cursor-not-allowed disabled:opacity-65"
                   >
                     {isSubmitting
                       ? 'Sending…'
@@ -346,7 +346,7 @@ export function SignupSection({
                   type="checkbox"
                   checked={newsletterOptIn}
                   onChange={(e) => setNewsletterOptIn(e.target.checked)}
-                  className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer rounded border-[#F6F7FC]/30 bg-[#070914] accent-[#84F28B]"
+                  className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer rounded border-[#F6F7FC]/30 bg-[#070914] accent-glow"
                 />
                 <span className="text-xs leading-relaxed text-[#C8D0E4]">
                   <span className="font-semibold text-[#F6F7FC]">
@@ -373,7 +373,7 @@ export function SignupSection({
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Alex"
-                    className="mt-1.5 block min-h-[42px] w-full rounded-xl border border-[#F6F7FC]/12 bg-[#070914]/80 px-3.5 py-2 text-sm text-[#F6F7FC] placeholder:text-[#A4AEC8]/55 transition-colors duration-150 focus:border-[#84F28B] focus:outline-none"
+                    className="mt-1.5 block min-h-[42px] w-full rounded-xl border border-[#F6F7FC]/12 bg-[#070914]/80 px-3.5 py-2 text-sm text-[#F6F7FC] placeholder:text-[#A4AEC8]/55 transition-colors duration-150 focus:border-glow focus:outline-none"
                   />
                 </div>
 
@@ -391,7 +391,7 @@ export function SignupSection({
                     value={favoriteForm}
                     onChange={(e) => setFavoriteForm(e.target.value)}
                     placeholder="e.g., Demon Octi, Snowman, Taco Octi…"
-                    className="mt-1.5 block min-h-[42px] w-full rounded-xl border border-[#F6F7FC]/12 bg-[#070914]/80 px-3.5 py-2 text-sm text-[#F6F7FC] placeholder:text-[#A4AEC8]/55 transition-colors duration-150 focus:border-[#84F28B] focus:outline-none"
+                    className="mt-1.5 block min-h-[42px] w-full rounded-xl border border-[#F6F7FC]/12 bg-[#070914]/80 px-3.5 py-2 text-sm text-[#F6F7FC] placeholder:text-[#A4AEC8]/55 transition-colors duration-150 focus:border-glow focus:outline-none"
                   />
                 </div>
               </div>
@@ -415,7 +415,7 @@ export function SignupSection({
                   Sent straight to{' '}
                   <a
                     href={`mailto:${CONTACT_EMAIL}`}
-                    className="text-[#F6F7FC] underline decoration-[#F6F7FC]/30 underline-offset-4 transition-colors hover:text-[#84F28B]"
+                    className="text-[#F6F7FC] underline decoration-[#F6F7FC]/30 underline-offset-4 transition-colors hover:text-glow"
                   >
                     {CONTACT_EMAIL}
                   </a>
@@ -436,11 +436,11 @@ export function SignupSection({
             <div
               role="status"
               aria-live="polite"
-              className="mt-8 rounded-2xl border border-[#84F28B]/35 bg-[#070914] p-6"
+              className="mt-8 rounded-2xl border border-glow/35 bg-[#070914] p-6"
             >
               <div className="flex items-start gap-3">
                 <CheckCircle2
-                  className="mt-0.5 h-5 w-5 shrink-0 text-[#84F28B]"
+                  className="mt-0.5 h-5 w-5 shrink-0 text-glow"
                   aria-hidden="true"
                 />
                 <div className="flex-1">
@@ -497,7 +497,7 @@ export function SignupSection({
                     <button
                       type="button"
                       onClick={handleEditCurrent}
-                      className="min-h-[40px] cursor-pointer text-xs font-semibold text-[#84F28B] whitespace-nowrap hover:underline underline-offset-4"
+                      className="min-h-[40px] cursor-pointer text-xs font-semibold text-glow whitespace-nowrap hover:underline underline-offset-4"
                     >
                       Edit preferences or vote
                     </button>

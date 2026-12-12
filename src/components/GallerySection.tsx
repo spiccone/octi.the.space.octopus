@@ -184,12 +184,12 @@ export function GallerySection() {
               <button
                 type="button"
                 onClick={() => setIsShowingAll((prev) => !prev)}
-                className="inline-flex min-h-[42px] cursor-pointer items-center gap-2 rounded-full border border-[#F6F7FC]/16 bg-[#101428]/80 px-6 py-2 text-xs font-semibold text-[#F6F7FC] transition-colors duration-150 hover:border-[#84F28B]/50 hover:bg-[#181E38]"
+                className="inline-flex min-h-[42px] cursor-pointer items-center gap-2 rounded-full border border-[#F6F7FC]/16 bg-[#101428]/80 px-6 py-2 text-xs font-semibold text-[#F6F7FC] transition-colors duration-150 hover:border-glow/50 hover:bg-[#181E38]"
               >
                 {isShowingAll ? (
                   <>
                     <span>Show less</span>
-                    <ChevronUp className="h-4 w-4 text-[#84F28B]" aria-hidden="true" />
+                    <ChevronUp className="h-4 w-4 text-glow" aria-hidden="true" />
                   </>
                 ) : (
                   <>
@@ -197,7 +197,7 @@ export function GallerySection() {
                       Show more (
                       {GALLERY_PHOTO_CARDS.length - initialVisibleCards})
                     </span>
-                    <ChevronDown className="h-4 w-4 text-[#84F28B]" aria-hidden="true" />
+                    <ChevronDown className="h-4 w-4 text-glow" aria-hidden="true" />
                   </>
                 )}
               </button>
