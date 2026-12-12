@@ -57,6 +57,15 @@ export function HeroSection({ onJoinClick }: HeroSectionProps) {
 
               {showEyesOverlay && (
                 <>
+                  {/* Synced bounce light on the eye rims & tentacles shifting in lockstep with the eyes */}
+                  <img
+                    src={HERO_OCTI_MODEL.tentacleGlowOverlaySrc}
+                    alt=""
+                    aria-hidden="true"
+                    loading="eager"
+                    referrerPolicy="no-referrer"
+                    className="animate-octi-eyes pointer-events-none absolute inset-0 h-full w-full object-contain mix-blend-screen"
+                  />
                   <img
                     src={HERO_OCTI_MODEL.eyesOverlaySrc}
                     alt=""
