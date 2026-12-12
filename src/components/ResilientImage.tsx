@@ -19,7 +19,8 @@ export function ResilientImage({
   fit = 'cover',
   loading = 'lazy',
 }: ResilientImageProps) {
-  const [failed, setFailed] = useState(false);
+  const [failedSrc, setFailedSrc] = useState<string | null>(null);
+  const failed = failedSrc === src;
 
   if (failed) {
     return (
@@ -62,7 +63,7 @@ export function ResilientImage({
         alt={alt}
         loading={loading}
         referrerPolicy="no-referrer"
-        onError={() => setFailed(true)}
+        onError={() => setFailedSrc(src)}
         className={`h-full w-full ${fit === 'contain' ? 'object-contain' : 'object-cover'} ${imgClassName}`}
       />
     </div>

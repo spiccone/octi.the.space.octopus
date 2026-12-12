@@ -1,0 +1,37 @@
+{
+  "entities": {
+    "VoteTotal": {
+      "title": "VoteTotal",
+      "description": "Private aggregated vote tally for a single Octi concept or past edition, viewable by the site owner in the Firebase Console.",
+      "type": "object",
+      "properties": {
+        "conceptId": {
+          "type": "string",
+          "description": "Deterministic URL-safe slug identifier matching the document ID (lowercase letters, digits, hyphens)."
+        },
+        "label": {
+          "type": "string",
+          "description": "Human-readable Octi name or concept title shown in the Firebase Console."
+        },
+        "count": {
+          "type": "integer",
+          "description": "Total number of votes recorded for this Octi concept (strictly adjusted by +1 on vote or -1 when a visitor switches their vote, minimum 0)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the most recent vote."
+        }
+      },
+      "required": ["conceptId", "label", "count", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/voteTotals/{conceptId}": {
+      "schema": {
+        "$ref": "#/entities/VoteTotal"
+      },
+      "description": "One document per votable Octi concept storing its private vote count for the site owner."
+    }
+  }
+}

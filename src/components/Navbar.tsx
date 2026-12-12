@@ -1,3 +1,4 @@
+import { NAV_LINKS } from '../data/octiContent';
 import { OctiLogo } from './OctiLogo';
 
 interface NavbarProps {
@@ -20,30 +21,15 @@ export function Navbar({ onJoinClick }: NavbarProps) {
           aria-label="Primary"
           className="hidden md:flex items-center gap-7 text-sm font-medium text-[#A4AEC8]"
         >
-          <a
-            href="#signup"
-            className="whitespace-nowrap shrink-0 py-1 transition-colors duration-150 hover:text-[#F6F7FC] hover:underline underline-offset-4 decoration-[#84F28B]"
-          >
-            Drop List
-          </a>
-          <a
-            href="#origin"
-            className="whitespace-nowrap shrink-0 py-1 transition-colors duration-150 hover:text-[#F6F7FC] hover:underline underline-offset-4 decoration-[#84F28B]"
-          >
-            Story
-          </a>
-          <a
-            href="#gallery"
-            className="whitespace-nowrap shrink-0 py-1 transition-colors duration-150 hover:text-[#F6F7FC] hover:underline underline-offset-4 decoration-[#84F28B]"
-          >
-            Gallery
-          </a>
-          <a
-            href="#bench"
-            className="whitespace-nowrap shrink-0 py-1 transition-colors duration-150 hover:text-[#F6F7FC] hover:underline underline-offset-4 decoration-[#84F28B]"
-          >
-            Print Bed
-          </a>
+          {NAV_LINKS.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              className="whitespace-nowrap shrink-0 py-1 transition-colors duration-150 hover:text-[#F6F7FC] hover:underline underline-offset-4 decoration-[#84F28B]"
+            >
+              {link.label}
+            </a>
+          ))}
         </nav>
 
         <div className="flex items-center shrink-0">

@@ -1,14 +1,15 @@
 import { useRef, useState } from 'react';
 import { Box, Camera, Check, ChevronLeft, ChevronRight } from 'lucide-react';
 import { PAST_OCTI_RENDERS } from '../data/octiContent';
+import { toConceptSlug } from '../services/voteService';
 
 interface PastOctisCarouselProps {
-  selectedConcept: string;
+  activeConceptId: string;
   onSelectConcept: (conceptName: string) => void;
 }
 
 export function PastOctisCarousel({
-  selectedConcept,
+  activeConceptId,
   onSelectConcept,
 }: PastOctisCarouselProps) {
   const scrollerRef = useRef<HTMLDivElement | null>(null);
@@ -92,7 +93,7 @@ export function PastOctisCarousel({
           className="mt-8 flex snap-x snap-mandatory gap-5 overflow-x-auto pb-2"
         >
           {PAST_OCTI_RENDERS.map((octi) => {
-            const isSelected = selectedConcept === octi.name;
+            const isSelected = activeConceptId === toConceptSlug(octi.name);
             const colorways = octi.colorways;
             const activeColorIdx = selectedColorwayIndices[octi.id] ?? 0;
             const activeColorway = colorways

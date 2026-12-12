@@ -1,8 +1,20 @@
-import { useEffect, useState, type FormEvent, type RefObject } from 'react';
+import {
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  type FormEvent,
+  type RefObject,
+} from 'react';
 import { AlertCircle, CheckCircle2, Mail, RotateCcw } from 'lucide-react';
+import { CONTACT_EMAIL } from '../data/octiContent';
+import {
+  OCTI_EYE_PATH,
+  OCTI_LEFT_EYE_TRANSFORM,
+  OCTI_RIGHT_EYE_TRANSFORM,
+} from '../data/octiVectorPaths';
 
 const STORAGE_KEY = 'octi_drop_waitlist_v1';
-const CONTACT_EMAIL = 'info@octi.space';
 const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${CONTACT_EMAIL}`;
 
 interface SavedSignup {
@@ -43,6 +55,9 @@ function buildMailtoHref(entry: SavedSignup): string {
 
 /* Glowing, gently blinking eyes using the exact authentic eye paths from Octi's SVG logo */
 function BlinkingOctiEyes() {
+  const gradientId = useId();
+  const glowFilterId = useId();
+
   return (
     <div className="mb-4 flex justify-center" aria-hidden="true">
       <svg
@@ -52,13 +67,13 @@ function BlinkingOctiEyes() {
         className="h-12 w-auto overflow-visible sm:h-14"
       >
         <defs>
-          <radialGradient id="signup-octi-eye-grad" cx="46%" cy="42%" r="62%">
+          <radialGradient id={gradientId} cx="46%" cy="42%" r="62%">
             <stop offset="0%" stopColor="#ECFFF2" />
             <stop offset="52%" stopColor="#84F28B" />
             <stop offset="100%" stopColor="#45C86A" />
           </radialGradient>
           <filter
-            id="signup-octi-eye-glow"
+            id={glowFilterId}
             x="-60%"
             y="-60%"
             width="220%"
@@ -74,22 +89,19 @@ function BlinkingOctiEyes() {
           </filter>
         </defs>
 
-        <g filter="url(#signup-octi-eye-glow)">
-          {/* Right eye (authentic mirrored path from Octi's vector logo) */}
-          <g transform="matrix(-1,0,0,1,3299.51,0.193015)">
+        <g filter={`url(#${glowFilterId})`}>
+          <g transform={OCTI_RIGHT_EYE_TRANSFORM}>
             <path
               className="animate-octi-blink"
-              d="M1455.06,1386.15C1429.64,1383.73 1420.78,1412.94 1437.93,1444.85C1449.72,1466.79 1473.02,1472.52 1481.73,1471.87C1495.17,1470.88 1516.22,1468.54 1513.21,1442.21C1510.72,1420.5 1490.83,1389.57 1455.06,1386.15Z"
-              fill="url(#signup-octi-eye-grad)"
+              d={OCTI_EYE_PATH}
+              fill={`url(#${gradientId})`}
             />
           </g>
-
-          {/* Left eye (authentic path from Octi's vector logo) */}
-          <g transform="matrix(1,0,0,1,0.430223,0.193015)">
+          <g transform={OCTI_LEFT_EYE_TRANSFORM}>
             <path
               className="animate-octi-blink"
-              d="M1455.06,1386.15C1429.64,1383.73 1420.78,1412.94 1437.93,1444.85C1449.72,1466.79 1473.02,1472.52 1481.73,1471.87C1495.17,1470.88 1516.22,1468.54 1513.21,1442.21C1510.72,1420.5 1490.83,1389.57 1455.06,1386.15Z"
-              fill="url(#signup-octi-eye-grad)"
+              d={OCTI_EYE_PATH}
+              fill={`url(#${gradientId})`}
             />
           </g>
         </g>
@@ -111,6 +123,10 @@ export function SignupSection({
   const [savedEntry, setSavedEntry] = useState<SavedSignup | null>(null);
   const [isEditing, setIsEditing] = useState(false);
 
+  const isEditingRef = useRef(isEditing);
+  isEditingRef.current = isEditing;
+  const focusTimerRef = useRef<number | null>(null);
+
   useEffect(() => {
     try {
       const raw = window.localStorage.getItem(STORAGE_KEY);
@@ -127,23 +143,34 @@ export function SignupSection({
     } catch {
       // Ignore storage read errors in restricted contexts
     }
+
+    return () => {
+      if (focusTimerRef.current !== null) {
+        window.clearTimeout(focusTimerRef.current);
+      }
+    };
   }, []);
 
   useEffect(() => {
-    if (selectedConcept) {
-      setFavoriteForm(selectedConcept);
-      if (savedEntry && !isEditing) {
+    if (!selectedConcept) {
+      return;
+    }
+
+    setFavoriteForm(selectedConcept);
+    if (!isEditingRef.current) {
+      setSavedEntry((prev) => {
+        if (!prev) return prev;
         const updated: SavedSignup = {
-          ...savedEntry,
+          ...prev,
           favoriteForm: selectedConcept,
         };
-        setSavedEntry(updated);
         try {
           window.localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
         } catch {
           // Ignore storage write errors
         }
-      }
+        return updated;
+      });
     }
   }, [selectedConcept]);
 
@@ -225,8 +252,12 @@ export function SignupSection({
     setEmail('');
     setNewsletterOptIn(false);
     setError(null);
-    setTimeout(() => {
+    if (focusTimerRef.current !== null) {
+      window.clearTimeout(focusTimerRef.current);
+    }
+    focusTimerRef.current = window.setTimeout(() => {
       emailInputRef.current?.focus();
+      focusTimerRef.current = null;
     }, 50);
   }
 

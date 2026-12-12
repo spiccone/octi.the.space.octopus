@@ -4,11 +4,21 @@ import { FEATURED_RENDER_SLIDES } from '../data/octiContent';
 const SLIDE_INTERVAL_MS = 5000;
 const FLOAT_AWAY_MS = 1150;
 
+interface SlideState {
+  activeIndex: number;
+  exitingIndex: number | null;
+  cycleId: number;
+}
+
 export function FloatingRenderShowcase() {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [exitingIndex, setExitingIndex] = useState<number | null>(null);
-  const [cycleId, setCycleId] = useState(0);
+  const [slideState, setSlideState] = useState<SlideState>({
+    activeIndex: 0,
+    exitingIndex: null,
+    cycleId: 0,
+  });
   const [isPaused, setIsPaused] = useState(false);
+
+  const { activeIndex, exitingIndex, cycleId } = slideState;
 
   useEffect(() => {
     if (isPaused || FEATURED_RENDER_SLIDES.length <= 1) {
@@ -16,11 +26,11 @@ export function FloatingRenderShowcase() {
     }
 
     const timer = window.setInterval(() => {
-      setActiveIndex((prev) => {
-        setExitingIndex(prev);
-        setCycleId((c) => c + 1);
-        return (prev + 1) % FEATURED_RENDER_SLIDES.length;
-      });
+      setSlideState((prev) => ({
+        activeIndex: (prev.activeIndex + 1) % FEATURED_RENDER_SLIDES.length,
+        exitingIndex: prev.activeIndex,
+        cycleId: prev.cycleId + 1,
+      }));
     }, SLIDE_INTERVAL_MS);
 
     return () => window.clearInterval(timer);
@@ -31,7 +41,9 @@ export function FloatingRenderShowcase() {
       return;
     }
     const clearTimer = window.setTimeout(() => {
-      setExitingIndex(null);
+      setSlideState((prev) =>
+        prev.exitingIndex === null ? prev : { ...prev, exitingIndex: null }
+      );
     }, FLOAT_AWAY_MS);
 
     return () => window.clearTimeout(clearTimer);

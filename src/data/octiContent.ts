@@ -1,3 +1,17 @@
+export const CONTACT_EMAIL = 'info@octi.space';
+
+export interface NavLinkItem {
+  href: string;
+  label: string;
+}
+
+export const NAV_LINKS: NavLinkItem[] = [
+  { href: '#signup', label: 'Drop List' },
+  { href: '#origin', label: 'Story' },
+  { href: '#gallery', label: 'Gallery' },
+  { href: '#bench', label: 'Print Bed' },
+];
+
 export interface UpcomingConcept {
   id: string;
   label: string;

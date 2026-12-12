@@ -1,0 +1,88 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // ===============================================================
+    // Assumed Data Model
+    // ===============================================================
+    // Collection: /voteTotals/{conceptId}
+    // Document ID: deterministic slug matching ^[a-z0-9]+(-[a-z0-9]+)*$ (1..80 chars)
+    // Fields:
+    //   - conceptId: string (required, immutable, matches document ID)
+    //   - label: string (required, immutable after create, 1..100 chars, non-blank)
+    //   - count: int (required, 1 on create, strictly existing.count + 1 or - 1 on update, >= 0)
+    //   - updatedAt: timestamp (required, must equal request.time)
+    // ===============================================================
+
+    // Default-deny catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Core helpers
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn() &&
+        request.auth.token.email == 'piccones@gmail.com' &&
+        request.auth.token.email_verified == true;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidConceptId(id) {
+      return id is string &&
+        id.size() >= 1 &&
+        id.size() <= 80 &&
+        id.matches('^[a-z0-9]+(-[a-z0-9]+)*$');
+    }
+
+    function isValidVoteTotal(data) {
+      let requiredKeys = ['conceptId', 'label', 'count', 'updatedAt'];
+      return data.keys().hasAll(requiredKeys) &&
+        data.keys().hasOnly(requiredKeys) &&
+        isValidConceptId(data.conceptId) &&
+        data.label is string &&
+        data.label.trim().size() >= 1 &&
+        data.label.size() <= 100 &&
+        data.count is int &&
+        data.count >= 0 &&
+        data.updatedAt is timestamp &&
+        data.updatedAt == request.time;
+    }
+
+    match /voteTotals/{conceptId} {
+      // Counts are private to the site owner (never exposed to public visitors)
+      allow get, list: if isAdmin();
+
+      // Public visitors can initialize a concept's tally at strictly 1
+      allow create: if isValidConceptId(conceptId) &&
+        isValidVoteTotal(incoming()) &&
+        incoming().conceptId == conceptId &&
+        incoming().count == 1;
+
+      // Public visitors can adjust an existing tally by strictly +1 (new vote) or -1 (changing vote), never below 0
+      allow update: if isValidConceptId(conceptId) &&
+        isValidVoteTotal(incoming()) &&
+        incoming().conceptId == existing().conceptId &&
+        incoming().conceptId == conceptId &&
+        incoming().label == existing().label &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['count', 'updatedAt']) &&
+        (
+          incoming().count == existing().count + 1 ||
+          (existing().count >= 1 && incoming().count == existing().count - 1)
+        );
+
+      // Only verified site owner may delete vote documents
+      allow delete: if isAdmin();
+    }
+  }
+}

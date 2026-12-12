@@ -15,15 +15,16 @@ import {
 } from '../data/octiContent';
 import { FloatingOctiLayer } from './FloatingOctiLayer';
 import { ResilientImage } from './ResilientImage';
+import { toConceptSlug } from '../services/voteService';
 
 interface GallerySectionProps {
-  selectedConcept: string;
+  activeConceptId: string;
   onSelectConcept: (conceptName: string) => void;
   onJumpToSignup: () => void;
 }
 
 export function GallerySection({
-  selectedConcept,
+  activeConceptId,
   onSelectConcept,
   onJumpToSignup,
 }: GallerySectionProps) {
@@ -31,7 +32,8 @@ export function GallerySection({
   const [slideIndices, setSlideIndices] = useState<Record<string, number>>({});
   const [isExpandedGrid, setIsExpandedGrid] = useState(false);
 
-  const isLineupSelected = selectedConcept === LINEUP_MEDIA.title;
+  const isLineupSelected =
+    activeConceptId === toConceptSlug(LINEUP_MEDIA.title);
 
   const floatingItems = FLOATING_THEMED_OCTIS.filter(
     (item) => item.section === 'gallery'
@@ -193,7 +195,8 @@ export function GallerySection({
             }
           >
             {GALLERY_PHOTO_CARDS.map((card) => {
-              const isCardSelected = selectedConcept === card.conceptName;
+              const isCardSelected =
+                activeConceptId === toConceptSlug(card.conceptName);
               const slides = card.slides;
               const currentSlideIdx = slideIndices[card.id] ?? 0;
               const activeSlide = slides ? slides[currentSlideIdx] : null;
@@ -337,7 +340,8 @@ export function GallerySection({
 
             <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
               {UPCOMING_CONCEPTS.map((concept) => {
-                const isActive = selectedConcept === concept.label;
+                const isActive =
+                  activeConceptId === toConceptSlug(concept.label);
                 return (
                   <button
                     key={concept.id}
