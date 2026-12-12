@@ -187,20 +187,30 @@
   will-change: filter;
 }
 
+.hero-nebula-glow {
+  background:
+    radial-gradient(
+      ellipse 46% 36% at 50% 28%,
+      rgba(94, 224, 240, 0.24) 0%,
+      rgba(128, 108, 232, 0.14) 48%,
+      transparent 82%
+    );
+}
+
 .hero-nebula-scrim {
   background:
     linear-gradient(
       to bottom,
-      rgba(7, 9, 20, 0.55) 0%,
-      rgba(7, 9, 20, 0.1) 18%,
-      rgba(7, 9, 20, 0.04) 46%,
-      rgba(7, 9, 20, 0.65) 76%,
+      rgba(7, 9, 20, 0.08) 0%,
+      transparent 18%,
+      transparent 48%,
+      rgba(7, 9, 20, 0.68) 76%,
       #070914 99%
     ),
     radial-gradient(
-      ellipse 84% 72% at 50% 42%,
-      transparent 52%,
-      rgba(7, 9, 20, 0.48) 100%
+      ellipse 88% 76% at 50% 38%,
+      transparent 56%,
+      rgba(7, 9, 20, 0.44) 100%
     );
 }
 

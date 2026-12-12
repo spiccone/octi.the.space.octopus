@@ -74,9 +74,9 @@ export interface FloatingOctiItem {
 }
 
 export const HERO_OCTI_MODEL = {
-  src: '/assets/octi-hero-base.png',
+  src: '/assets/octi-hero-base.png?v=4',
   eyesOverlaySrc: '/assets/octi-cosmic-eyes.png',
-  tentacleGlowOverlaySrc: '/assets/octi-cosmic-tentacle-glow.png',
+  tentacleGlowOverlaySrc: '/assets/octi-cosmic-tentacle-glow.png?v=3',
   fallbackSrc: '/assets/octi-cosmic-harmonized.png',
   alt: 'Star-dusted dark cosmic 3D render of Octi the Space Octopus with smooth dome and slowly color-shifting glowing eyes',
 };

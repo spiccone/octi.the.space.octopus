@@ -28,8 +28,9 @@ export function HeroSection({ onJoinClick }: HeroSectionProps) {
             loading="eager"
             referrerPolicy="no-referrer"
             onError={() => setShowNebula(false)}
-            className="h-full w-full object-cover object-center opacity-95"
+            className="h-full w-full object-cover object-[50%_72%] opacity-95"
           />
+          <div className="hero-nebula-glow absolute inset-0" />
           <div className="hero-nebula-scrim absolute inset-0" />
           <span className="shooting-star shooting-star-a" />
           <span className="shooting-star shooting-star-b" />
