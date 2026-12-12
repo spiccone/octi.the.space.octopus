@@ -5,7 +5,7 @@ export function OriginStorySection() {
   return (
     <section
       id="seasonal"
-      className="octi-section relative overflow-hidden border-t border-[#F6F7FC]/8"
+      className="octi-section relative border-t border-[#F6F7FC]/8"
     >
       <OriginConstellationBackdrop />
 
@@ -26,7 +26,7 @@ export function OriginStorySection() {
               key={octi.id}
               className="flex flex-col items-center text-center"
             >
-              <div className="relative flex aspect-square w-full max-w-[340px] items-center justify-center p-4">
+              <div className="relative flex aspect-[5/4] w-full max-w-[340px] items-center justify-center px-4 pt-4 pb-1">
                 <div
                   aria-hidden="true"
                   className={`pointer-events-none absolute inset-6 rounded-full bg-radial ${octi.softGlowClass} blur-2xl`}
@@ -43,13 +43,13 @@ export function OriginStorySection() {
                     alt={octi.alt}
                     loading="lazy"
                     referrerPolicy="no-referrer"
-                    className={`max-h-[290px] w-[88%] max-w-[310px] select-none object-contain ${
+                    className={`max-h-[260px] w-[88%] max-w-[310px] select-none object-contain ${
                       index % 2 === 0 ? 'animate-octi-sway' : ''
                     }`}
                   />
                 </div>
               </div>
-              <figcaption className="mt-1 font-display text-base font-bold text-[#F6F7FC]">
+              <figcaption className="mt-2 font-display text-sm font-medium tracking-wide text-[#D6DDF0]">
                 {octi.name}
               </figcaption>
             </figure>

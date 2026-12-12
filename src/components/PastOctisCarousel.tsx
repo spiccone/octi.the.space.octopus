@@ -76,9 +76,9 @@ export function PastOctisCarousel({
   return (
     <section
       aria-label="Past Octis"
-      className="octi-section border-t border-[#F6F7FC]/8"
+      className="octi-section relative border-t border-[#F6F7FC]/8"
     >
-      <div className="mx-auto max-w-[1160px] px-6 lg:px-8">
+      <div className="relative z-10 mx-auto max-w-[1160px] px-6 lg:px-8">
         <div>
           <p className="text-xs font-medium text-[#F2D27A]">Past Octis</p>
           <h2 className="mt-1.5 font-display text-xl font-bold text-[#F6F7FC] sm:text-2xl">

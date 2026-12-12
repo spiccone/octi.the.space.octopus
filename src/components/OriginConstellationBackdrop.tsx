@@ -2,21 +2,18 @@ import { useId } from 'react';
 import {
   OCTI_BODY_PATH,
   OCTI_BODY_TRANSFORM,
-  OCTI_EYE_PATH,
   OCTI_INNER_MATRIX,
-  OCTI_LEFT_EYE_TRANSFORM,
   OCTI_OUTER_MATRIX,
-  OCTI_RIGHT_EYE_TRANSFORM,
   OCTI_VIEWBOX,
 } from '../data/octiVectorPaths';
 
 export function OriginConstellationBackdrop() {
-  const glowFilterId = useId();
+  const starGlowId = useId();
 
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 overflow-hidden"
+      className="pointer-events-none absolute inset-0 z-0"
     >
       {/* Content-locked coordinate frame so constellation stays anchored to the layout and clips cleanly on narrow screens */}
       <div className="mx-auto h-full max-w-[1160px] px-6 lg:px-8">
@@ -31,58 +28,62 @@ export function OriginConstellationBackdrop() {
             strokeMiterlimit={2}
             className="absolute right-0 top-[-72px] w-[740px] translate-x-[27%] rotate-[5deg] select-none sm:top-[-100px] lg:top-[-106px] lg:w-[780px] lg:translate-x-[30%]"
           >
-          <defs>
-            <filter
-              id={glowFilterId}
-              x="-80%"
-              y="-80%"
-              width="260%"
-              height="260%"
-            >
-              <feGaussianBlur stdDeviation="12" result="softBlur" />
-              <feMerge>
-                <feMergeNode in="softBlur" />
-                <feMergeNode in="SourceGraphic" />
-              </feMerge>
-            </filter>
-          </defs>
+            <defs>
+              <filter
+                id={starGlowId}
+                x="-40%"
+                y="-40%"
+                width="180%"
+                height="180%"
+              >
+                <feGaussianBlur stdDeviation="2.2" result="starHalo" />
+                <feMerge>
+                  <feMergeNode in="starHalo" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
 
-          <g transform={OCTI_OUTER_MATRIX}>
-            <g transform={OCTI_INNER_MATRIX}>
-              {/* Star-sized dotted constellation outline of Octi's silhouette */}
-              <g transform={OCTI_BODY_TRANSFORM}>
-                <path
-                  d={OCTI_BODY_PATH}
-                  fill="none"
-                  stroke="#F6F7FC"
-                  strokeOpacity="0.16"
-                  strokeWidth="2.8"
-                  strokeLinecap="round"
-                  strokeDasharray="0.1 22"
-                />
-              </g>
-
-              {/* Whisper-subtle glowing eyes that occasionally blink */}
-              <g filter={`url(#${glowFilterId})`}>
-                <g transform={OCTI_RIGHT_EYE_TRANSFORM}>
+            <g transform={OCTI_OUTER_MATRIX}>
+              <g transform={OCTI_INNER_MATRIX}>
+                {/* Subtle multi-magnitude star outline of Octi (no eyes) */}
+                <g transform={OCTI_BODY_TRANSFORM}>
+                  {/* Base star dots */}
                   <path
-                    d={OCTI_EYE_PATH}
-                    fill="#84F28B"
-                    fillOpacity="0.09"
-                    className="animate-octi-blink"
+                    d={OCTI_BODY_PATH}
+                    fill="none"
+                    stroke="#F6F7FC"
+                    strokeOpacity="0.24"
+                    strokeWidth="2.8"
+                    strokeLinecap="round"
+                    strokeDasharray="0.1 22"
                   />
-                </g>
-                <g transform={OCTI_LEFT_EYE_TRANSFORM}>
+                  {/* Medium bright blue-white stars landing cleanly on every 6th dot */}
                   <path
-                    d={OCTI_EYE_PATH}
-                    fill="#84F28B"
-                    fillOpacity="0.09"
-                    className="animate-octi-blink"
+                    d={OCTI_BODY_PATH}
+                    fill="none"
+                    stroke="#E4F0FF"
+                    strokeOpacity="0.48"
+                    strokeWidth="4.4"
+                    strokeLinecap="round"
+                    strokeDasharray="0.1 132"
+                    strokeDashoffset="44"
+                  />
+                  {/* Occasional larger, warmer constellation anchor stars on every 11th dot */}
+                  <path
+                    d={OCTI_BODY_PATH}
+                    fill="none"
+                    stroke="#FFF4D6"
+                    strokeOpacity="0.58"
+                    strokeWidth="5.8"
+                    strokeLinecap="round"
+                    strokeDasharray="0.1 242"
+                    strokeDashoffset="110"
+                    filter={`url(#${starGlowId})`}
                   />
                 </g>
               </g>
             </g>
-          </g>
           </svg>
         </div>
       </div>

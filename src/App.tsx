@@ -57,7 +57,7 @@ export default function App() {
   return (
     <div className="starfield-canvas min-h-screen text-[#F6F7FC]">
       <Navbar onJoinClick={handleJumpToSignup} />
-      <main>
+      <main className="overflow-x-clip">
         <HeroSection onJoinClick={handleJumpToSignup} />
         <SignupSection
           selectedConcept={selectedConcept}
