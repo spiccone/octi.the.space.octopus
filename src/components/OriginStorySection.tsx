@@ -5,7 +5,7 @@ export function OriginStorySection() {
   return (
     <section
       id="seasonal"
-      className="relative overflow-hidden border-t border-[#F6F7FC]/8 py-20 lg:py-28"
+      className="octi-section relative overflow-hidden border-t border-[#F6F7FC]/8"
     >
       <OriginConstellationBackdrop />
 
@@ -20,7 +20,7 @@ export function OriginStorySection() {
         </div>
 
         {/* All seasonal renders visible simultaneously, floating gently in open space */}
-        <div className="mx-auto mt-12 grid max-w-4xl grid-cols-1 items-center gap-10 sm:grid-cols-2 lg:gap-14">
+        <div className="mx-auto mt-8 grid max-w-4xl grid-cols-1 items-center gap-10 sm:grid-cols-2 lg:gap-14">
           {FEATURED_RENDER_SLIDES.map((octi, index) => (
             <figure
               key={octi.id}

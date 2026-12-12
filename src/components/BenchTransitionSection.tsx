@@ -15,13 +15,13 @@ export function BenchTransitionSection() {
   return (
     <section
       id="about"
-      className="relative overflow-hidden border-t border-[#F6F7FC]/8 py-20 lg:py-28"
+      className="octi-section relative overflow-hidden border-t border-[#F6F7FC]/8"
     >
       <FloatingOctiLayer items={floatingItems} />
-      <div className="relative z-10 mx-auto max-w-[960px] px-6 sm:px-10 lg:px-12">
-        <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-10">
+      <div className="relative z-10 mx-auto max-w-[1160px] px-6 lg:px-8">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_272px] lg:items-stretch lg:gap-10">
           {/* Complete About story on the left */}
-          <div className="lg:col-span-7">
+          <div>
             <p className="text-xs font-medium text-[#84F28B]">About Octi</p>
             <h2 className="mt-3 font-display text-[clamp(1.75rem,3vw,2.45rem)] font-bold leading-[1.16] tracking-tight text-[#F6F7FC]">
               How a giant constellation became a pocket-sized companion.
@@ -58,32 +58,32 @@ export function BenchTransitionSection() {
             </ul>
           </div>
 
-          {/* Two moderately sized print photos stacked cleanly on the right, aligned with text height */}
-          <div className="mx-auto w-full max-w-[300px] space-y-5 lg:col-span-5 lg:ml-auto lg:mr-0">
-            <figure>
-              <div className="overflow-hidden rounded-2xl border border-[#F6F7FC]/12 bg-[#101428]">
+          {/* Two stacked print photos sized to match the full height of the About text */}
+          <div className="mx-auto grid w-full max-w-[540px] grid-cols-1 gap-5 sm:grid-cols-2 lg:mx-0 lg:flex lg:max-w-none lg:flex-col lg:gap-4">
+            <figure className="flex flex-col lg:min-h-0 lg:flex-1">
+              <div className="relative aspect-square overflow-hidden rounded-2xl border border-[#F6F7FC]/12 bg-[#101428] lg:aspect-auto lg:min-h-0 lg:flex-1">
                 <ResilientImage
                   src={PRINT_BED_MEDIA.src}
                   alt={PRINT_BED_MEDIA.alt}
                   title="Twenty Classic Space Octis on the Build Plate"
-                  className="aspect-square w-full bg-[#101428]"
+                  className="h-full w-full bg-[#101428] lg:absolute lg:inset-0"
                 />
               </div>
-              <figcaption className="mt-2 text-xs text-[#A4AEC8]">
+              <figcaption className="mt-2 shrink-0 text-xs text-[#A4AEC8]">
                 {PRINT_BED_MEDIA.caption}
               </figcaption>
             </figure>
 
-            <figure>
-              <div className="overflow-hidden rounded-2xl border border-[#F6F7FC]/12 bg-[#101428]">
+            <figure className="flex flex-col lg:min-h-0 lg:flex-1">
+              <div className="relative aspect-square overflow-hidden rounded-2xl border border-[#F6F7FC]/12 bg-[#101428] lg:aspect-auto lg:min-h-0 lg:flex-1">
                 <ResilientImage
                   src={EARLY_HANDHELD_MEDIA.src}
                   alt={EARLY_HANDHELD_MEDIA.alt}
                   title={EARLY_HANDHELD_MEDIA.title}
-                  className="aspect-square w-full bg-[#070914]"
+                  className="h-full w-full bg-[#070914] lg:absolute lg:inset-0"
                 />
               </div>
-              <figcaption className="mt-2 text-xs text-[#A4AEC8]">
+              <figcaption className="mt-2 shrink-0 text-xs text-[#A4AEC8]">
                 {EARLY_HANDHELD_MEDIA.title}
               </figcaption>
             </figure>

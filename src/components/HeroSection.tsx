@@ -14,7 +14,7 @@ export function HeroSection({ onJoinClick }: HeroSectionProps) {
   return (
     <section
       id="top"
-      className="relative overflow-hidden px-6 pt-8 pb-16 lg:px-8 lg:pt-12 lg:pb-20"
+      className="octi-section relative overflow-hidden px-6 lg:px-8"
     >
       {/* Expansive, rich painterly cosmic nebula stretching full-width across the hero */}
       {showNebula && (
@@ -39,7 +39,7 @@ export function HeroSection({ onJoinClick }: HeroSectionProps) {
 
       <div className="relative z-10 mx-auto flex max-w-[1040px] flex-col items-center text-center">
         {/* Big Floating Transparent Starry Octi grounded naturally inside the rich painted nebula */}
-        <div className="relative flex w-full max-w-[700px] items-center justify-center py-4 sm:py-8">
+        <div className="relative flex w-full max-w-[700px] items-center justify-center py-2 sm:py-4">
           <div className="animate-octi-breath relative z-10 w-[86%] max-w-[540px] aspect-[1100/745] select-none">
             <div className="animate-octi-sway relative h-full w-full">
               <img
@@ -109,8 +109,9 @@ export function HeroSection({ onJoinClick }: HeroSectionProps) {
 
         <p className="mt-5 max-w-[58ch] text-base leading-[1.7] text-[#E1E7F5] sm:text-lg drop-shadow-[0_2px_16px_rgba(7,9,20,0.9)]">
           Meet Octi—born from a vision of a constellation octopus drifting
-          through deep space, now 3D printed in tiny batches as glow-eyed charms,
-          earrings, spooky critters, and whatever silly disguise comes next.
+          through deep space, now 3D printed in tiny batches as glow-eyed
+          friends, earrings, spooky critters, and whatever silly disguise comes
+          next.
         </p>
 
         <div className="mt-9 flex flex-wrap items-center justify-center gap-5">

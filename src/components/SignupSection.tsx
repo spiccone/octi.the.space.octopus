@@ -277,7 +277,7 @@ export function SignupSection({
   return (
     <section
       id="signup"
-      className="relative overflow-hidden pt-4 pb-20 lg:pt-6 lg:pb-24"
+      className="octi-section relative overflow-hidden"
     >
       <div className="relative z-10 mx-auto max-w-[1160px] px-6 lg:px-8">
         <div className="mx-auto max-w-2xl rounded-3xl border border-[#F6F7FC]/14 bg-[#101428]/90 p-8 backdrop-blur-sm sm:p-10 lg:p-12">

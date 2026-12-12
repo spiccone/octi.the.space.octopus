@@ -33,6 +33,19 @@
   }
 }
 
+/* Unified vertical spacing shared across all page sections */
+.octi-section {
+  padding-top: 2.75rem;
+  padding-bottom: 2.75rem;
+}
+
+@media (min-width: 1024px) {
+  .octi-section {
+    padding-top: 3.75rem;
+    padding-bottom: 3.75rem;
+  }
+}
+
 /* Organic multi-tile cosmic starfield across the entire page height */
 .starfield-canvas {
   background-color: #070914;

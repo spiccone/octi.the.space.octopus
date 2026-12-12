@@ -183,7 +183,7 @@ export const FLOATING_THEMED_OCTIS: FloatingOctiItem[] = [
 
 export const LINEUP_MEDIA = {
   src: '/assets/aistudio/HalloweenOcti_af16997f.jpg',
-  alt: 'Panoramic lineup of nine 3D-printed Halloween Octi charms including skulls, little devils, black cats, a hooded grim reaper, and multi-eyed spiders',
+  alt: 'Panoramic lineup of nine 3D-printed Halloween Octi figurines including skulls, little devils, black cats, a hooded grim reaper, and multi-eyed spiders',
   title: 'The Spooky Crew',
   meta: '9 Printed Mini Editions · Skulls, Cats, Devils, Spiders & Reaper',
   description:
@@ -266,11 +266,11 @@ export const EARLY_HANDHELD_MEDIA = {
 export const MAKER_HIGHLIGHTS: MakerHighlight[] = [
   {
     title: 'Small batches off my own printers',
-    body: 'Printed in neat rows right at home, inspected one by one, and finished with updated cords by hand.',
+    body: 'Printed in neat rows right at home, inspected one by one, and assembled by hand.',
   },
   {
-    title: 'Palm-sized charms & desk buddies',
-    body: 'Small enough to clip onto your bag or perch beside your monitor—with glowing eyes for late nights.',
+    title: 'Palm-sized pals & lightweight earrings',
+    body: 'Small enough to clip onto your bag or wear as earrings—with glowing eyes for late nights.',
   },
   {
     title: 'New silly forms every drop',

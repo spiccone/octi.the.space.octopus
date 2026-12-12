@@ -34,7 +34,7 @@ export function GallerySection() {
   return (
     <section
       id="gallery"
-      className="relative overflow-hidden border-t border-[#F6F7FC]/8 py-20 lg:py-28"
+      className="octi-section relative overflow-hidden border-t border-[#F6F7FC]/8"
     >
       <FloatingOctiLayer items={floatingItems} />
       <div className="relative z-10 mx-auto max-w-[1160px] px-6 lg:px-8">
@@ -49,7 +49,7 @@ export function GallerySection() {
           </p>
         </div>
 
-        <div className="mt-12 space-y-6">
+        <div className="mt-8 space-y-6">
           {/* Panoramic Full-Width Showcase of the 9-Octi Spooky Lineup */}
           <article className="overflow-hidden rounded-3xl border border-[#F6F7FC]/10 bg-[#101428]">
             <div className="bg-[#E5E3DE] px-4 py-6 sm:px-8 sm:py-8">

@@ -53,7 +53,7 @@ export function PastOctisCarousel({
   return (
     <section
       aria-label="Past Octis"
-      className="border-t border-[#F6F7FC]/8 py-14 lg:py-20"
+      className="octi-section border-t border-[#F6F7FC]/8"
     >
       <div className="mx-auto max-w-[1160px] px-6 lg:px-8">
         <div className="flex flex-wrap items-end justify-between gap-4">
