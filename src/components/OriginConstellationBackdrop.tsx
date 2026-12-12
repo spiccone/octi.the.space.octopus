@@ -19,17 +19,18 @@ export function OriginConstellationBackdrop() {
       className="pointer-events-none absolute inset-0 overflow-hidden"
     >
       {/* Content-locked coordinate frame so constellation stays anchored to the layout and clips cleanly on narrow screens */}
-      <div className="relative mx-auto h-full max-w-[1160px]">
-        <svg
-          viewBox={OCTI_VIEWBOX}
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          fillRule="evenodd"
-          clipRule="evenodd"
-          strokeLinejoin="round"
-          strokeMiterlimit={2}
-          className="absolute left-[calc(50%-130px)] top-[-96px] w-[660px] rotate-[11deg] select-none"
-        >
+      <div className="mx-auto h-full max-w-[1160px] px-6 lg:px-8">
+        <div className="relative h-full w-full">
+          <svg
+            viewBox={OCTI_VIEWBOX}
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            fillRule="evenodd"
+            clipRule="evenodd"
+            strokeLinejoin="round"
+            strokeMiterlimit={2}
+            className="absolute right-0 top-[-72px] w-[740px] translate-x-[27%] rotate-[5deg] select-none sm:top-[-100px] lg:top-[-106px] lg:w-[780px] lg:translate-x-[30%]"
+          >
           <defs>
             <filter
               id={glowFilterId}
@@ -82,7 +83,8 @@ export function OriginConstellationBackdrop() {
               </g>
             </g>
           </g>
-        </svg>
+          </svg>
+        </div>
       </div>
     </div>
   );
