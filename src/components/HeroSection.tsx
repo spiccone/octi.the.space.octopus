@@ -37,18 +37,8 @@ export function HeroSection({ onJoinClick }: HeroSectionProps) {
       )}
 
       <div className="relative z-10 mx-auto flex max-w-[1040px] flex-col items-center text-center">
-        {/* Stacked Hero Title Lockup above Octi so he sits inside the luminous nebula center */}
-        <h1 className="mt-2 flex flex-col items-center font-display text-[#F6F7FC] drop-shadow-[0_4px_24px_rgba(7,9,20,0.85)]">
-          <span className="text-[clamp(3.25rem,8vw,5.25rem)] font-bold leading-[0.95] tracking-tight">
-            Octi
-          </span>
-          <span className="mt-2 text-[clamp(1.1rem,2.4vw,1.6rem)] font-medium tracking-[0.12em] text-[#DCE4F7]">
-            the space octopus
-          </span>
-        </h1>
-
-        {/* Big Floating Transparent Starry Octi grounded inside the luminous nebula center */}
-        <div className="relative mt-3 flex w-full max-w-[700px] items-center justify-center py-4 sm:mt-5 sm:py-7">
+        {/* Big Floating Transparent Starry Octi grounded naturally inside the rich painted nebula */}
+        <div className="relative flex w-full max-w-[700px] items-center justify-center py-4 sm:py-8">
           <div className="animate-octi-breath relative z-10 w-[86%] max-w-[540px] aspect-[1100/745] select-none">
             <div className="animate-octi-sway relative h-full w-full">
               <img
@@ -100,10 +90,26 @@ export function HeroSection({ onJoinClick }: HeroSectionProps) {
           </div>
         </div>
 
-        <p className="mt-4 max-w-[58ch] text-base leading-[1.7] text-[#E1E7F5] sm:text-lg drop-shadow-[0_2px_16px_rgba(7,9,20,0.9)]">
+        <p className="mt-2 text-xs font-medium text-[#D6DDF0]">
+          <span>3D-Printed Friends</span>
+          <span aria-hidden="true" className="mx-2 text-[#F2D27A]">
+            ✦
+          </span>
+          <span>Cosmic Earrings</span>
+          <span aria-hidden="true" className="mx-2 text-[#84F28B]">
+            ✦
+          </span>
+          <span>Handmade with Love</span>
+        </p>
+
+        <h1 className="mt-4 max-w-3xl font-display text-[clamp(2.25rem,4.5vw,3.75rem)] font-bold leading-[1.1] tracking-tight text-[#F6F7FC] drop-shadow-[0_4px_24px_rgba(7,9,20,0.85)]">
+          One cosmic octopus. Endless silly forms.
+        </h1>
+
+        <p className="mt-5 max-w-[58ch] text-base leading-[1.7] text-[#E1E7F5] sm:text-lg drop-shadow-[0_2px_16px_rgba(7,9,20,0.9)]">
           Meet Octi—born from a vision of a constellation octopus drifting
-          through deep space, now 3D printed in tiny batches as glow-eyed pals,
-          spooky critters, and whatever silly disguise comes next.
+          through deep space, now 3D printed in tiny batches as glow-eyed charms,
+          earrings, spooky critters, and whatever silly disguise comes next.
         </p>
 
         <div className="mt-9 flex flex-wrap items-center justify-center gap-5">
