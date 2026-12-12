@@ -1,10 +1,5 @@
-import { useRef, useState } from 'react';
-import {
-  ChevronLeft,
-  ChevronRight,
-  LayoutGrid,
-  SlidersHorizontal,
-} from 'lucide-react';
+import { useState } from 'react';
+import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp } from 'lucide-react';
 import {
   FLOATING_THEMED_OCTIS,
   GALLERY_PHOTO_CARDS,
@@ -13,30 +8,26 @@ import {
 import { FloatingOctiLayer } from './FloatingOctiLayer';
 import { ResilientImage } from './ResilientImage';
 
+const INITIAL_VISIBLE_CARDS = 3;
+
 export function GallerySection() {
-  const galleryScrollerRef = useRef<HTMLDivElement | null>(null);
   const [slideIndices, setSlideIndices] = useState<Record<string, number>>({});
-  const [isExpandedGrid, setIsExpandedGrid] = useState(false);
+  const [isShowingAll, setIsShowingAll] = useState(false);
 
   const floatingItems = FLOATING_THEMED_OCTIS.filter(
     (item) => item.section === 'gallery'
   );
+
+  const hasMoreCards = GALLERY_PHOTO_CARDS.length > INITIAL_VISIBLE_CARDS;
+  const visibleCards = isShowingAll
+    ? GALLERY_PHOTO_CARDS
+    : GALLERY_PHOTO_CARDS.slice(0, INITIAL_VISIBLE_CARDS);
 
   function stepCardSlide(cardId: string, totalSlides: number, delta: number) {
     setSlideIndices((prev) => {
       const current = prev[cardId] ?? 0;
       const next = (current + delta + totalSlides) % totalSlides;
       return { ...prev, [cardId]: next };
-    });
-  }
-
-  function scrollGallery(direction: 'left' | 'right') {
-    const el = galleryScrollerRef.current;
-    if (!el) return;
-    const distance = Math.max(320, Math.floor(el.clientWidth * 0.52));
-    el.scrollBy({
-      left: direction === 'left' ? -distance : distance,
-      behavior: 'smooth',
     });
   }
 
@@ -84,70 +75,9 @@ export function GallerySection() {
             </div>
           </article>
 
-          {/* Scalable Lower Gallery Controls: Carousel Arrows + View All Toggle */}
-          <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
-            <p className="text-xs text-[#A4AEC8] tabular-nums">
-              More photo sets · {GALLERY_PHOTO_CARDS.length} featured
-            </p>
-
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() => setIsExpandedGrid((prev) => !prev)}
-                className="inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-full border border-[#F6F7FC]/14 bg-[#101428] px-4 py-2 text-xs font-semibold text-[#F6F7FC] whitespace-nowrap shrink-0 transition-colors duration-150 hover:border-[#F6F7FC]/30 hover:bg-[#181E38]"
-              >
-                {isExpandedGrid ? (
-                  <>
-                    <SlidersHorizontal
-                      className="h-3.5 w-3.5 text-[#84F28B]"
-                      aria-hidden="true"
-                    />
-                    <span>Carousel view</span>
-                  </>
-                ) : (
-                  <>
-                    <LayoutGrid
-                      className="h-3.5 w-3.5 text-[#84F28B]"
-                      aria-hidden="true"
-                    />
-                    <span>View all ({GALLERY_PHOTO_CARDS.length})</span>
-                  </>
-                )}
-              </button>
-
-              {!isExpandedGrid && (
-                <>
-                  <button
-                    type="button"
-                    onClick={() => scrollGallery('left')}
-                    aria-label="Scroll gallery photos left"
-                    className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[#F6F7FC]/14 bg-[#101428] text-[#F6F7FC] transition-colors duration-150 hover:border-[#F6F7FC]/30 hover:bg-[#181E38]"
-                  >
-                    <ChevronLeft className="h-4 w-4" aria-hidden="true" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => scrollGallery('right')}
-                    aria-label="Scroll gallery photos right"
-                    className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[#F6F7FC]/14 bg-[#101428] text-[#F6F7FC] transition-colors duration-150 hover:border-[#F6F7FC]/30 hover:bg-[#181E38]"
-                  >
-                    <ChevronRight className="h-4 w-4" aria-hidden="true" />
-                  </button>
-                </>
-              )}
-            </div>
-          </div>
-
-          {/* Lower Photo Cards: 2-Up Horizontal Carousel (default) or Full Grid ("View all") */}
-          <div
-            ref={galleryScrollerRef}
-            className={
-              isExpandedGrid
-                ? 'grid grid-cols-1 items-stretch gap-6 md:grid-cols-2 lg:grid-cols-3'
-                : 'flex snap-x snap-mandatory gap-6 overflow-x-auto pb-2'
-            }
-          >
-            {GALLERY_PHOTO_CARDS.map((card) => {
+          {/* Standard 3-up Gallery Grid showing the first 3 cards normally, expanding with Show more */}
+          <div className="grid grid-cols-1 items-stretch gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {visibleCards.map((card) => {
               const slides = card.slides;
               const currentSlideIdx = slideIndices[card.id] ?? 0;
               const activeSlide = slides ? slides[currentSlideIdx] : null;
@@ -160,11 +90,7 @@ export function GallerySection() {
               return (
                 <article
                   key={card.id}
-                  className={`flex flex-col overflow-hidden rounded-3xl border border-[#F6F7FC]/10 bg-[#101428] ${
-                    isExpandedGrid
-                      ? ''
-                      : 'w-[86%] shrink-0 snap-start sm:w-[72%] md:w-[calc(50%-12px)]'
-                  }`}
+                  className="flex flex-col overflow-hidden rounded-3xl border border-[#F6F7FC]/10 bg-[#101428]"
                 >
                   <div
                     className={`relative aspect-square w-full overflow-hidden ${card.surfaceClass}`}
@@ -176,7 +102,7 @@ export function GallerySection() {
                       className={`h-full w-full ${card.surfaceClass}`}
                     />
 
-                    {/* Optional intra-card slide pager (e.g. Pumpkin Lights On <-> Lights Out) */}
+                    {/* Smaller, translucent intra-card slide arrows */}
                     {slides && slides.length > 1 && (
                       <>
                         <button
@@ -185,9 +111,9 @@ export function GallerySection() {
                             stepCardSlide(card.id, slides.length, -1)
                           }
                           aria-label={`Previous ${card.title} photo`}
-                          className="absolute left-3 top-1/2 inline-flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-[#F6F7FC]/20 bg-[#070914]/75 text-[#F6F7FC] backdrop-blur-sm transition-colors duration-150 hover:border-[#84F28B] hover:bg-[#070914]"
+                          className="absolute left-2.5 top-1/2 inline-flex h-8 w-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-[#F6F7FC]/15 bg-[#070914]/35 text-[#F6F7FC]/85 backdrop-blur-sm transition-colors duration-150 hover:border-[#F6F7FC]/35 hover:bg-[#070914]/65 hover:text-[#F6F7FC]"
                         >
-                          <ChevronLeft className="h-5 w-5" aria-hidden="true" />
+                          <ChevronLeft className="h-4 w-4" aria-hidden="true" />
                         </button>
                         <button
                           type="button"
@@ -195,9 +121,9 @@ export function GallerySection() {
                             stepCardSlide(card.id, slides.length, 1)
                           }
                           aria-label={`Next ${card.title} photo`}
-                          className="absolute right-3 top-1/2 inline-flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-[#F6F7FC]/20 bg-[#070914]/75 text-[#F6F7FC] backdrop-blur-sm transition-colors duration-150 hover:border-[#84F28B] hover:bg-[#070914]"
+                          className="absolute right-2.5 top-1/2 inline-flex h-8 w-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-[#F6F7FC]/15 bg-[#070914]/35 text-[#F6F7FC]/85 backdrop-blur-sm transition-colors duration-150 hover:border-[#F6F7FC]/35 hover:bg-[#070914]/65 hover:text-[#F6F7FC]"
                         >
-                          <ChevronRight className="h-5 w-5" aria-hidden="true" />
+                          <ChevronRight className="h-4 w-4" aria-hidden="true" />
                         </button>
                       </>
                     )}
@@ -230,6 +156,30 @@ export function GallerySection() {
               );
             })}
           </div>
+
+          {hasMoreCards && (
+            <div className="flex justify-center pt-2">
+              <button
+                type="button"
+                onClick={() => setIsShowingAll((prev) => !prev)}
+                className="inline-flex min-h-[42px] cursor-pointer items-center gap-2 rounded-full border border-[#F6F7FC]/16 bg-[#101428]/80 px-6 py-2 text-xs font-semibold text-[#F6F7FC] transition-colors duration-150 hover:border-[#84F28B]/50 hover:bg-[#181E38]"
+              >
+                {isShowingAll ? (
+                  <>
+                    <span>Show less</span>
+                    <ChevronUp className="h-4 w-4 text-[#84F28B]" aria-hidden="true" />
+                  </>
+                ) : (
+                  <>
+                    <span>
+                      Show more ({GALLERY_PHOTO_CARDS.length - INITIAL_VISIBLE_CARDS})
+                    </span>
+                    <ChevronDown className="h-4 w-4 text-[#84F28B]" aria-hidden="true" />
+                  </>
+                )}
+              </button>
+            </div>
+          )}
         </div>
       </div>
     </section>

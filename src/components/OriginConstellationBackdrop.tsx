@@ -30,7 +30,7 @@ export function OriginConstellationBackdrop() {
       >
         <defs>
           <filter id={glowFilterId} x="-80%" y="-80%" width="260%" height="260%">
-            <feGaussianBlur stdDeviation="16" result="softBlur" />
+            <feGaussianBlur stdDeviation="12" result="softBlur" />
             <feMerge>
               <feMergeNode in="softBlur" />
               <feMergeNode in="SourceGraphic" />
@@ -40,26 +40,26 @@ export function OriginConstellationBackdrop() {
 
         <g transform={OCTI_OUTER_MATRIX}>
           <g transform={OCTI_INNER_MATRIX}>
-            {/* Subtle dotted constellation outline of Octi's authentic silhouette */}
+            {/* Star-sized dotted constellation outline of Octi's silhouette */}
             <g transform={OCTI_BODY_TRANSFORM}>
               <path
                 d={OCTI_BODY_PATH}
                 fill="none"
                 stroke="#F6F7FC"
-                strokeOpacity="0.16"
-                strokeWidth="5"
+                strokeOpacity="0.22"
+                strokeWidth="2.8"
                 strokeLinecap="round"
-                strokeDasharray="2 22"
+                strokeDasharray="0.1 22"
               />
             </g>
 
-            {/* Subtle soft-glowing eyes with zero outline that occasionally blink */}
+            {/* Whisper-subtle glowing eyes that occasionally blink */}
             <g filter={`url(#${glowFilterId})`}>
               <g transform={OCTI_RIGHT_EYE_TRANSFORM}>
                 <path
                   d={OCTI_EYE_PATH}
                   fill="#84F28B"
-                  fillOpacity="0.24"
+                  fillOpacity="0.09"
                   className="animate-octi-blink"
                 />
               </g>
@@ -67,7 +67,7 @@ export function OriginConstellationBackdrop() {
                 <path
                   d={OCTI_EYE_PATH}
                   fill="#84F28B"
-                  fillOpacity="0.24"
+                  fillOpacity="0.09"
                   className="animate-octi-blink"
                 />
               </g>

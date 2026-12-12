@@ -73,7 +73,7 @@ export function PastOctisCarousel({
               type="button"
               onClick={() => scrollByDirection('left')}
               aria-label="Scroll past Octis left"
-              className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[#F6F7FC]/12 bg-[#101428] text-[#F6F7FC] transition-colors duration-150 hover:border-[#F6F7FC]/30 hover:bg-[#181E38]"
+              className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-[#F6F7FC]/15 bg-[#101428]/50 text-[#F6F7FC]/85 backdrop-blur-sm transition-colors duration-150 hover:border-[#F6F7FC]/35 hover:bg-[#181E38]/80 hover:text-[#F6F7FC]"
             >
               <ChevronLeft className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -81,7 +81,7 @@ export function PastOctisCarousel({
               type="button"
               onClick={() => scrollByDirection('right')}
               aria-label="Scroll past Octis right"
-              className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[#F6F7FC]/12 bg-[#101428] text-[#F6F7FC] transition-colors duration-150 hover:border-[#F6F7FC]/30 hover:bg-[#181E38]"
+              className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-[#F6F7FC]/15 bg-[#101428]/50 text-[#F6F7FC]/85 backdrop-blur-sm transition-colors duration-150 hover:border-[#F6F7FC]/35 hover:bg-[#181E38]/80 hover:text-[#F6F7FC]"
             >
               <ChevronRight className="h-4 w-4" aria-hidden="true" />
             </button>

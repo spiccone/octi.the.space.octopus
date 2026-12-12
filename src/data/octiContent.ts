@@ -7,9 +7,9 @@ export interface NavLinkItem {
 
 export const NAV_LINKS: NavLinkItem[] = [
   { href: '#signup', label: 'Drop List' },
-  { href: '#origin', label: 'Story' },
+  { href: '#seasonal', label: 'Seasonal' },
   { href: '#gallery', label: 'Gallery' },
-  { href: '#bench', label: 'Print Bed' },
+  { href: '#about', label: 'About' },
 ];
 
 export interface MakerHighlight {
@@ -20,7 +20,6 @@ export interface MakerHighlight {
 export interface ThemedRenderSlide {
   id: string;
   name: string;
-  subtitle: string;
   src: string;
   alt: string;
   softGlowClass: string;
@@ -86,12 +85,11 @@ export const HERO_NEBULA_BACKDROP = {
   src: '/assets/nebula-vector-cosmic.jpg',
 };
 
-/* Featured renders next to the Origin Story (Snowman & Santa only, no "current" label) */
+/* Current seasonal renders displayed floating together */
 export const FEATURED_RENDER_SLIDES: ThemedRenderSlide[] = [
   {
     id: 'snowman',
     name: 'Snowman Octi',
-    subtitle: 'Blue beanie, carrot nose & mittens on every tentacle',
     src: '/assets/octi-snowman-cutout.png',
     alt: '3D render of Snowman Octi wearing a knit blue beanie, scarf, carrot nose, and tiny blue mittens on each tentacle',
     softGlowClass: 'from-[#9BC8FF]/20 via-[#74B3E8]/8 to-transparent',
@@ -99,7 +97,6 @@ export const FEATURED_RENDER_SLIDES: ThemedRenderSlide[] = [
   {
     id: 'santa',
     name: 'Santa Octi',
-    subtitle: 'Curled mustache, holiday hat & tiny white cuffs',
     src: '/assets/octi-santa-cutout.png',
     alt: '3D render of Santa Octi wearing a red Santa hat, white beard and mustache, and fluffy white cuffs on every tentacle',
     softGlowClass: 'from-[#FF948A]/20 via-[#F2D27A]/8 to-transparent',
