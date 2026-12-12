@@ -14,7 +14,7 @@ export function HeroSection({ onJoinClick }: HeroSectionProps) {
   return (
     <section
       id="top"
-      className="octi-section relative overflow-hidden"
+      className="octi-section pb-[1rem] lg:pb-[2rem] relative overflow-hidden"
     >
       {/* Expansive, rich painterly cosmic nebula stretching full-width across the hero */}
       {showNebula && (
