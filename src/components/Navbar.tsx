@@ -8,13 +8,13 @@ interface NavbarProps {
 export function Navbar({ onJoinClick }: NavbarProps) {
   return (
     <header className="sticky top-0 z-40 border-b border-[#F6F7FC]/8 bg-[#070914]/85 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-[1160px] items-center justify-center gap-4 px-4 sm:justify-between sm:gap-8 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-16 max-w-[1160px] items-center justify-between gap-8 px-6 lg:px-8">
         <a
           href="#top"
-          className="inline-flex min-w-0 items-center gap-2.5 font-display text-base font-bold tracking-tight text-[#F6F7FC] whitespace-nowrap transition-opacity duration-150 hover:opacity-85 sm:text-lg"
+          className="inline-flex items-center gap-2.5 font-display text-lg font-bold tracking-tight text-[#F6F7FC] whitespace-nowrap shrink-0 transition-opacity duration-150 hover:opacity-85"
         >
           <OctiLogo className="h-7 w-auto shrink-0" bodyFill="#F6F7FC" eyeFill="#070914" />
-          <span className="truncate">Octi the Space Octopus</span>
+          <span>Octi the Space Octopus</span>
         </a>
 
         <nav
@@ -32,7 +32,7 @@ export function Navbar({ onJoinClick }: NavbarProps) {
           ))}
         </nav>
 
-        <div className="hidden sm:flex items-center shrink-0">
+        <div className="flex items-center shrink-0">
           <button
             type="button"
             onClick={onJoinClick}
