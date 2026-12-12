@@ -20,7 +20,7 @@ export function OriginStorySection() {
         </div>
 
         {/* All seasonal renders visible simultaneously, floating gently in open space */}
-        <div className="mx-auto mt-8 grid max-w-4xl grid-cols-1 items-center gap-10 sm:grid-cols-2 lg:gap-14">
+        <div className="mx-auto mt-10 grid max-w-4xl grid-cols-1 items-center gap-10 sm:grid-cols-2 lg:gap-14">
           {FEATURED_RENDER_SLIDES.map((octi, index) => (
             <figure
               key={octi.id}

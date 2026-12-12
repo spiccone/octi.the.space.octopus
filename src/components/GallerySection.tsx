@@ -57,7 +57,7 @@ export function GallerySection() {
               alt={LINEUP_MEDIA.alt}
               title={LINEUP_MEDIA.title}
               fit="cover"
-              className="aspect-[2400/755] w-full bg-[#E4E0D7]"
+              className="aspect-[2400/825] w-full bg-[#E4E0D7]"
             />
 
             <div className="p-6 sm:p-8">

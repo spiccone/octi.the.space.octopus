@@ -182,7 +182,7 @@ export const FLOATING_THEMED_OCTIS: FloatingOctiItem[] = [
 ];
 
 export const LINEUP_MEDIA = {
-  src: '/assets/octi-spooky-lineup-wide.jpg',
+  src: '/assets/octi-spooky-lineup-wide.jpg?v=2',
   alt: 'Panoramic lineup of nine 3D-printed Halloween Octi figurines including skulls, little devils, black cats, a hooded grim reaper, and multi-eyed spiders',
   title: 'The Spooky Crew',
   meta: '9 Printed Mini Editions · Skulls, Cats, Devils, Spiders & Reaper',
