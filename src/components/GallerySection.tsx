@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp } from 'lucide-react';
 import {
   FLOATING_THEMED_OCTIS,
@@ -8,20 +8,44 @@ import {
 import { FloatingOctiLayer } from './FloatingOctiLayer';
 import { ResilientImage } from './ResilientImage';
 
-const INITIAL_VISIBLE_CARDS = 3;
+function getGalleryGridColumns(): number {
+  if (typeof window === 'undefined') return 3;
+  if (window.matchMedia('(min-width: 1024px)').matches) return 3;
+  if (window.matchMedia('(min-width: 768px)').matches) return 2;
+  return 1;
+}
 
 export function GallerySection() {
   const [slideIndices, setSlideIndices] = useState<Record<string, number>>({});
   const [isShowingAll, setIsShowingAll] = useState(false);
+  const [gridColumns, setGridColumns] = useState<number>(() =>
+    getGalleryGridColumns()
+  );
+
+  useEffect(() => {
+    const mdQuery = window.matchMedia('(min-width: 768px)');
+    const lgQuery = window.matchMedia('(min-width: 1024px)');
+    const syncColumns = () => setGridColumns(getGalleryGridColumns());
+
+    syncColumns();
+    mdQuery.addEventListener('change', syncColumns);
+    lgQuery.addEventListener('change', syncColumns);
+    return () => {
+      mdQuery.removeEventListener('change', syncColumns);
+      lgQuery.removeEventListener('change', syncColumns);
+    };
+  }, []);
 
   const floatingItems = FLOATING_THEMED_OCTIS.filter(
     (item) => item.section === 'gallery'
   );
 
-  const hasMoreCards = GALLERY_PHOTO_CARDS.length > INITIAL_VISIBLE_CARDS;
+  // Row 1 is the panoramic Spooky Crew banner; Row 2 is one row of grid cards (1/2/3 cols)
+  const initialVisibleCards = gridColumns;
+  const hasMoreCards = GALLERY_PHOTO_CARDS.length > initialVisibleCards;
   const visibleCards = isShowingAll
     ? GALLERY_PHOTO_CARDS
-    : GALLERY_PHOTO_CARDS.slice(0, INITIAL_VISIBLE_CARDS);
+    : GALLERY_PHOTO_CARDS.slice(0, initialVisibleCards);
 
   function stepCardSlide(cardId: string, totalSlides: number, delta: number) {
     setSlideIndices((prev) => {
@@ -37,7 +61,7 @@ export function GallerySection() {
       className="octi-section relative overflow-hidden border-t border-[#F6F7FC]/8"
     >
       <FloatingOctiLayer items={floatingItems} />
-      <div className="relative z-10 mx-auto max-w-[1160px] px-6 lg:px-8">
+      <div className="octi-container relative z-10">
         <div className="max-w-2xl">
           <p className="text-xs font-medium text-[#F2D27A]">Gallery</p>
           <h2 className="mt-3 font-display text-[clamp(1.75rem,3.2vw,2.6rem)] font-bold leading-[1.16] tracking-tight text-[#F6F7FC]">
@@ -170,7 +194,8 @@ export function GallerySection() {
                 ) : (
                   <>
                     <span>
-                      Show more ({GALLERY_PHOTO_CARDS.length - INITIAL_VISIBLE_CARDS})
+                      Show more (
+                      {GALLERY_PHOTO_CARDS.length - initialVisibleCards})
                     </span>
                     <ChevronDown className="h-4 w-4 text-[#84F28B]" aria-hidden="true" />
                   </>

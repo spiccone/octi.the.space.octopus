@@ -4,7 +4,7 @@ import { OctiLogo } from './OctiLogo';
 export function Footer() {
   return (
     <footer className="border-t border-[#F6F7FC]/8 py-12">
-      <div className="mx-auto flex max-w-[1160px] flex-col items-start justify-between gap-6 px-6 sm:flex-row sm:items-center lg:px-8">
+      <div className="octi-container flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
         <div>
           <a
             href="#top"

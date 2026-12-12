@@ -18,7 +18,7 @@ export function BenchTransitionSection() {
       className="octi-section relative overflow-hidden border-t border-[#F6F7FC]/8"
     >
       <FloatingOctiLayer items={floatingItems} />
-      <div className="relative z-10 mx-auto max-w-[1000px] px-6 sm:px-10 lg:px-10">
+      <div className="octi-container relative z-10">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_292px] lg:items-stretch lg:gap-10">
           {/* Complete About story on the left */}
           <div>

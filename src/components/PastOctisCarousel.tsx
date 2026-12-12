@@ -76,9 +76,9 @@ export function PastOctisCarousel({
   return (
     <section
       aria-label="Past Octis"
-      className="octi-section relative border-t border-[#F6F7FC]/8"
+      className="octi-section pb-6 relative border-t border-[#F6F7FC]/8"
     >
-      <div className="relative z-10 mx-auto max-w-[1160px] px-6 lg:px-8">
+      <div className="octi-container relative z-10">
         <div>
           <p className="text-xs font-medium text-[#F2D27A]">Past Octis</p>
           <h2 className="mt-1.5 font-display text-xl font-bold text-[#F6F7FC] sm:text-2xl">
@@ -92,7 +92,7 @@ export function PastOctisCarousel({
 
         <div
           ref={scrollerRef}
-          className="scrollbar-none mt-8 flex snap-x snap-mandatory gap-5 overflow-x-auto pb-2"
+          className="scrollbar-none mt-8 flex snap-x snap-mandatory gap-5 overflow-x-auto"
         >
           {PAST_OCTI_RENDERS.map((octi) => {
             const isSelected = activeConceptId === toConceptSlug(octi.name);
@@ -274,7 +274,7 @@ export function PastOctisCarousel({
           })}
         </div>
 
-        <div className="mt-5 flex items-center justify-center gap-3.5">
+        <div className="mt-6 flex items-center justify-center gap-3.5">
           <button
             type="button"
             onClick={() => scrollByDirection('left')}

@@ -16,7 +16,7 @@ export function OriginConstellationBackdrop() {
       className="pointer-events-none absolute inset-0 z-0"
     >
       {/* Content-locked coordinate frame so constellation stays anchored to the layout and clips cleanly on narrow screens */}
-      <div className="mx-auto h-full max-w-[1160px] px-6 lg:px-8">
+      <div className="octi-container h-full">
         <div className="relative h-full w-full">
           <svg
             viewBox={OCTI_VIEWBOX}

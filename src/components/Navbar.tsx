@@ -8,7 +8,7 @@ interface NavbarProps {
 export function Navbar({ onJoinClick }: NavbarProps) {
   return (
     <header className="sticky top-0 z-40 border-b border-[#F6F7FC]/8 bg-[#070914]/85 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-[1160px] items-center justify-center gap-4 px-4 sm:justify-between sm:gap-8 sm:px-6 lg:px-8">
+      <div className="octi-container flex h-16 items-center justify-center gap-4 sm:justify-between sm:gap-8">
         <a
           href="#top"
           className="inline-flex min-w-0 items-center gap-2.5 font-display text-base font-bold tracking-tight text-[#F6F7FC] whitespace-nowrap transition-opacity duration-150 hover:opacity-85 sm:text-lg"

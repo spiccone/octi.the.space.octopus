@@ -279,7 +279,7 @@ export function SignupSection({
       id="signup"
       className="octi-section pt-[1.75rem] relative overflow-hidden"
     >
-      <div className="relative z-10 mx-auto max-w-[1160px] px-6 lg:px-8">
+      <div className="octi-container relative z-10">
         <div className="mx-auto max-w-2xl rounded-3xl border border-[#F6F7FC]/14 bg-[#101428]/90 p-8 backdrop-blur-sm sm:p-10 lg:p-12">
           <div className="text-center">
             <BlinkingOctiEyes />

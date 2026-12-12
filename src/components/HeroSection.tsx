@@ -14,7 +14,7 @@ export function HeroSection({ onJoinClick }: HeroSectionProps) {
   return (
     <section
       id="top"
-      className="octi-section relative overflow-hidden px-6 lg:px-8"
+      className="octi-section relative overflow-hidden"
     >
       {/* Expansive, rich painterly cosmic nebula stretching full-width across the hero */}
       {showNebula && (
@@ -37,7 +37,7 @@ export function HeroSection({ onJoinClick }: HeroSectionProps) {
         </div>
       )}
 
-      <div className="relative z-10 mx-auto flex max-w-[1040px] flex-col items-center text-center">
+      <div className="octi-container relative z-10 flex flex-col items-center text-center">
         {/* Big Floating Transparent Starry Octi grounded naturally inside the rich painted nebula */}
         <div className="relative flex w-full max-w-[700px] items-center justify-center py-2 sm:py-4">
           <div className="animate-octi-breath relative z-10 w-[86%] max-w-[540px] aspect-[1100/745] select-none">

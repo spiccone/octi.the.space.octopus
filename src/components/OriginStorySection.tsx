@@ -9,7 +9,7 @@ export function OriginStorySection() {
     >
       <OriginConstellationBackdrop />
 
-      <div className="relative z-10 mx-auto max-w-[1160px] px-6 lg:px-8">
+      <div className="octi-container relative z-10">
         <div className="text-center">
           <h2 className="font-display text-[clamp(1.55rem,2.7vw,2.35rem)] font-bold leading-[1.22] tracking-tight text-[#F6F7FC]">
             <span className="inline-block">Octi loves to dress up.</span>{' '}

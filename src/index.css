@@ -46,6 +46,26 @@
       padding-bottom: 3.75rem;
     }
   }
+
+  /* Unified horizontal container and generous side margins shared across all sections */
+  .octi-container {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 1060px;
+    padding-inline: 1.75rem;
+  }
+
+  @media (min-width: 640px) {
+    .octi-container {
+      padding-inline: 3rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .octi-container {
+      padding-inline: 4rem;
+    }
+  }
 }
 
 /* Hide scrollbars cleanly across browsers on horizontal snap tracks */
