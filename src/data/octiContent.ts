@@ -12,12 +12,6 @@ export const NAV_LINKS: NavLinkItem[] = [
   { href: '#bench', label: 'Print Bed' },
 ];
 
-export interface UpcomingConcept {
-  id: string;
-  label: string;
-  note: string;
-}
-
 export interface MakerHighlight {
   title: string;
   body: string;
@@ -64,8 +58,6 @@ export interface PumpkinGallerySlide {
 export interface GalleryPhotoCard {
   id: string;
   title: string;
-  conceptName: string;
-  voteLabel: string;
   meta: string;
   description: string;
   src: string;
@@ -233,8 +225,6 @@ export const GALLERY_PHOTO_CARDS: GalleryPhotoCard[] = [
   {
     id: 'gallery-pumpkins',
     title: 'Pumpkin Patch Octis',
-    conceptName: 'Pumpkin Patch Octis',
-    voteLabel: 'Vote for Pumpkins',
     meta: 'Seasonal Edition · Glow-in-the-Dark',
     description: PUMPKIN_GALLERY_SLIDES[0].caption,
     src: PUMPKIN_GALLERY_SLIDES[0].src,
@@ -245,8 +235,6 @@ export const GALLERY_PHOTO_CARDS: GalleryPhotoCard[] = [
   {
     id: 'gallery-undie',
     title: UNDIE_OCTI_MEDIA.title,
-    conceptName: UNDIE_OCTI_MEDIA.title,
-    voteLabel: 'Vote for Undie Octis',
     meta: UNDIE_OCTI_MEDIA.meta,
     description: UNDIE_OCTI_MEDIA.description,
     src: UNDIE_OCTI_MEDIA.src,
@@ -256,8 +244,6 @@ export const GALLERY_PHOTO_CARDS: GalleryPhotoCard[] = [
   {
     id: 'gallery-cyan-demon',
     title: 'Glow Demon Octi',
-    conceptName: 'Demon Octi',
-    voteLabel: 'Vote for Demon Octi',
     meta: 'Spooky Crew · Luminous Blue Print',
     description:
       'A glowing cyan-blue print of Demon Octi with curved black horns and jet-black eyes floating in a starry void.',
@@ -277,32 +263,7 @@ export const EARLY_HANDHELD_MEDIA = {
   src: '/assets/aistudio/IMG_3053_3c3ff57e.jpg',
   alt: 'One of the earliest 3D-printed black Space Octis with glowing green eyes and an early braided lime cord',
   title: 'One of the very first prints',
-  caption:
-    'Early test run with the original braided string—the hanging cords have evolved since then.',
 };
-
-export const UPCOMING_CONCEPTS: UpcomingConcept[] = [
-  {
-    id: 'classic-glow',
-    label: 'Classic Glow-Eye Octi',
-    note: 'Matte black with glowing green eyes and updated hanging loop.',
-  },
-  {
-    id: 'holiday-winter',
-    label: 'Snowman & Santa Octi',
-    note: 'Tiny mittens, pom-pom beanies, and festive cosmic beards.',
-  },
-  {
-    id: 'spooky-crew',
-    label: 'Cats, Spiders & Spooky Crew',
-    note: 'Pointy cat ears, jumping spiders, hooded reapers, and pumpkins.',
-  },
-  {
-    id: 'silly-things',
-    label: 'Brand-New Silly Disguises',
-    note: 'Snacks, tiny hats, cozy critters, and cosmic oddballs.',
-  },
-];
 
 export const MAKER_HIGHLIGHTS: MakerHighlight[] = [
   {

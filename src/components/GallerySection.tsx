@@ -1,7 +1,5 @@
 import { useRef, useState } from 'react';
 import {
-  ArrowRight,
-  Check,
   ChevronLeft,
   ChevronRight,
   LayoutGrid,
@@ -11,29 +9,14 @@ import {
   FLOATING_THEMED_OCTIS,
   GALLERY_PHOTO_CARDS,
   LINEUP_MEDIA,
-  UPCOMING_CONCEPTS,
 } from '../data/octiContent';
 import { FloatingOctiLayer } from './FloatingOctiLayer';
 import { ResilientImage } from './ResilientImage';
-import { toConceptSlug } from '../services/voteService';
 
-interface GallerySectionProps {
-  activeConceptId: string;
-  onSelectConcept: (conceptName: string) => void;
-  onJumpToSignup: () => void;
-}
-
-export function GallerySection({
-  activeConceptId,
-  onSelectConcept,
-  onJumpToSignup,
-}: GallerySectionProps) {
+export function GallerySection() {
   const galleryScrollerRef = useRef<HTMLDivElement | null>(null);
   const [slideIndices, setSlideIndices] = useState<Record<string, number>>({});
   const [isExpandedGrid, setIsExpandedGrid] = useState(false);
-
-  const isLineupSelected =
-    activeConceptId === toConceptSlug(LINEUP_MEDIA.title);
 
   const floatingItems = FLOATING_THEMED_OCTIS.filter(
     (item) => item.section === 'gallery'
@@ -88,7 +71,7 @@ export function GallerySection({
               />
             </div>
 
-            <div className="flex flex-col justify-between gap-6 p-6 sm:flex-row sm:items-end sm:p-8">
+            <div className="p-6 sm:p-8">
               <div className="max-w-2xl">
                 <p className="text-xs text-[#A4AEC8]">{LINEUP_MEDIA.meta}</p>
                 <h3 className="mt-2 font-display text-2xl font-bold text-[#F6F7FC]">
@@ -97,36 +80,6 @@ export function GallerySection({
                 <p className="mt-2 text-sm leading-relaxed text-[#C8D0E4]">
                   {LINEUP_MEDIA.description}
                 </p>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-4 shrink-0">
-                <button
-                  type="button"
-                  onClick={() => onSelectConcept(LINEUP_MEDIA.title)}
-                  className={`inline-flex min-h-[42px] cursor-pointer items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold whitespace-nowrap shrink-0 transition-colors duration-150 ${
-                    isLineupSelected
-                      ? 'bg-[#84F28B] text-[#070914]'
-                      : 'bg-[#181E38] text-[#F6F7FC] hover:bg-[#232B4D]'
-                  }`}
-                >
-                  {isLineupSelected && (
-                    <Check className="h-3.5 w-3.5" aria-hidden="true" />
-                  )}
-                  <span>
-                    {isLineupSelected ? 'Voted for Drop 01' : 'Vote for This Crew'}
-                  </span>
-                </button>
-
-                {isLineupSelected && (
-                  <button
-                    type="button"
-                    onClick={onJumpToSignup}
-                    className="inline-flex min-h-[40px] cursor-pointer items-center gap-1 text-xs font-semibold text-[#84F28B] whitespace-nowrap shrink-0 hover:underline underline-offset-4"
-                  >
-                    <span>Save on Drop List</span>
-                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                  </button>
-                )}
               </div>
             </div>
           </article>
@@ -195,8 +148,6 @@ export function GallerySection({
             }
           >
             {GALLERY_PHOTO_CARDS.map((card) => {
-              const isCardSelected =
-                activeConceptId === toConceptSlug(card.conceptName);
               const slides = card.slides;
               const currentSlideIdx = slideIndices[card.id] ?? 0;
               const activeSlide = slides ? slides[currentSlideIdx] : null;
@@ -252,129 +203,35 @@ export function GallerySection({
                     )}
                   </div>
 
-                  <div className="flex flex-1 flex-col justify-between p-6">
-                    <div>
-                      <p className="text-xs text-[#A4AEC8] tabular-nums">
-                        {activeSlide && slides ? (
-                          <>
-                            <span>{activeSlide.label}</span>
-                            <span aria-hidden="true" className="mx-2 text-[#F2D27A]">
-                              ·
-                            </span>
-                            <span>
-                              {currentSlideIdx + 1} / {slides.length}
-                            </span>
-                          </>
-                        ) : (
-                          card.meta
-                        )}
-                      </p>
-                      <h3 className="mt-2 font-display text-xl font-bold text-[#F6F7FC]">
-                        {card.title}
-                      </h3>
-                      <p className="mt-2 text-sm leading-relaxed text-[#C8D0E4]">
-                        {displayCaption}
-                      </p>
-                    </div>
-
-                    <div className="mt-5 flex items-center justify-between gap-4 border-t border-[#F6F7FC]/8 pt-4">
-                      <button
-                        type="button"
-                        onClick={() => onSelectConcept(card.conceptName)}
-                        className={`inline-flex min-h-[40px] cursor-pointer items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold whitespace-nowrap shrink-0 transition-colors duration-150 ${
-                          isCardSelected
-                            ? 'bg-[#84F28B] text-[#070914]'
-                            : 'bg-[#181E38] text-[#F6F7FC] hover:bg-[#232B4D]'
-                        }`}
-                      >
-                        {isCardSelected && (
-                          <Check className="h-3.5 w-3.5" aria-hidden="true" />
-                        )}
-                        <span>
-                          {isCardSelected ? 'Voted for Drop 01' : card.voteLabel}
-                        </span>
-                      </button>
-
-                      {isCardSelected && (
-                        <button
-                          type="button"
-                          onClick={onJumpToSignup}
-                          className="inline-flex min-h-[40px] cursor-pointer items-center gap-1 text-xs font-semibold text-[#84F28B] whitespace-nowrap shrink-0 hover:underline underline-offset-4"
-                        >
-                          <span>Save vote</span>
-                          <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                        </button>
+                  <div className="flex flex-1 flex-col p-6">
+                    <p className="text-xs text-[#A4AEC8] tabular-nums">
+                      {activeSlide && slides ? (
+                        <>
+                          <span>{activeSlide.label}</span>
+                          <span aria-hidden="true" className="mx-2 text-[#F2D27A]">
+                            ·
+                          </span>
+                          <span>
+                            {currentSlideIdx + 1} / {slides.length}
+                          </span>
+                        </>
+                      ) : (
+                        card.meta
                       )}
-                    </div>
+                    </p>
+                    <h3 className="mt-2 font-display text-xl font-bold text-[#F6F7FC]">
+                      {card.title}
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-[#C8D0E4]">
+                      {displayCaption}
+                    </p>
                   </div>
                 </article>
               );
             })}
-          </div>
-
-          {/* Interactive Drop 01 Next-Form Picker */}
-          <div className="rounded-3xl border border-[#F6F7FC]/10 bg-[#101428] p-6 sm:p-8">
-            <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-              <div className="max-w-xl">
-                <p className="text-xs font-medium text-[#F2D27A]">
-                  Help Steer Drop 01
-                </p>
-                <h3 className="mt-2 font-display text-2xl font-bold text-[#F6F7FC]">
-                  What should Octi become next?
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#C8D0E4]">
-                  Tap a crew below to pre-fill your Drop List vote—or write in
-                  your own silly Octi idea when you sign up above.
-                </p>
-              </div>
-
-              <button
-                type="button"
-                onClick={onJumpToSignup}
-                className="inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 text-sm font-semibold text-[#84F28B] whitespace-nowrap shrink-0 hover:underline underline-offset-4"
-              >
-                <span>Go to Drop List</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </button>
-            </div>
-
-            <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-              {UPCOMING_CONCEPTS.map((concept) => {
-                const isActive =
-                  activeConceptId === toConceptSlug(concept.label);
-                return (
-                  <button
-                    key={concept.id}
-                    type="button"
-                    onClick={() => onSelectConcept(concept.label)}
-                    className={`flex cursor-pointer flex-col items-start rounded-2xl border p-4 text-left transition-colors duration-150 ${
-                      isActive
-                        ? 'border-[#84F28B] bg-[#181E38]'
-                        : 'border-[#F6F7FC]/10 bg-[#070914]/65 hover:border-[#F6F7FC]/24 hover:bg-[#151A31]'
-                    }`}
-                  >
-                    <div className="flex w-full items-center justify-between gap-2">
-                      <span className="font-display text-sm font-bold text-[#F6F7FC]">
-                        {concept.label}
-                      </span>
-                      {isActive && (
-                        <Check
-                          className="h-4 w-4 shrink-0 text-[#84F28B]"
-                          aria-hidden="true"
-                        />
-                      )}
-                    </div>
-                    <span className="mt-1.5 text-xs leading-relaxed text-[#A4AEC8]">
-                      {concept.note}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
           </div>
         </div>
       </div>
     </section>
   );
 }
-

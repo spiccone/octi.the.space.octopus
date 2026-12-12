@@ -68,11 +68,7 @@ export default function App() {
           activeConceptId={activeConceptId}
           onSelectConcept={handleVoteConcept}
         />
-        <GallerySection
-          activeConceptId={activeConceptId}
-          onSelectConcept={handleVoteConcept}
-          onJumpToSignup={handleJumpToSignup}
-        />
+        <GallerySection />
         <BenchTransitionSection />
       </main>
       <Footer />
