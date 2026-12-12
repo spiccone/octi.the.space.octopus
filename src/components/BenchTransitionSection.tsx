@@ -18,11 +18,11 @@ export function BenchTransitionSection() {
       className="octi-section relative overflow-hidden border-t border-[#F6F7FC]/8"
     >
       <FloatingOctiLayer items={floatingItems} />
-      <div className="relative z-10 mx-auto max-w-[1160px] px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_272px] lg:items-stretch lg:gap-10">
+      <div className="relative z-10 mx-auto max-w-[1000px] px-6 sm:px-10 lg:px-10">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_292px] lg:items-stretch lg:gap-10">
           {/* Complete About story on the left */}
           <div>
-            <p className="text-xs font-medium text-[#84F28B]">About Octi</p>
+            <p className="text-xs font-medium text-[#F2D27A]">About Octi</p>
             <h2 className="mt-3 font-display text-[clamp(1.75rem,3vw,2.45rem)] font-bold leading-[1.16] tracking-tight text-[#F6F7FC]">
               How a giant constellation became a pocket-sized companion.
             </h2>

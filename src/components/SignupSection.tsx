@@ -283,7 +283,7 @@ export function SignupSection({
         <div className="mx-auto max-w-2xl rounded-3xl border border-[#F6F7FC]/14 bg-[#101428]/90 p-8 backdrop-blur-sm sm:p-10 lg:p-12">
           <div className="text-center">
             <BlinkingOctiEyes />
-            <p className="text-xs font-medium tracking-[0.14em] text-[#A4AEC8] uppercase">
+            <p className="text-xs font-medium tracking-[0.14em] text-[#F2D27A] uppercase">
               The Shop · Coming Soon
             </p>
             <h2 className="mt-3 font-display text-[clamp(1.85rem,3.4vw,2.65rem)] font-bold leading-[1.15] tracking-tight text-[#F6F7FC]">

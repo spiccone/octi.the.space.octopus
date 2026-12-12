@@ -39,7 +39,7 @@ export function GallerySection() {
       <FloatingOctiLayer items={floatingItems} />
       <div className="relative z-10 mx-auto max-w-[1160px] px-6 lg:px-8">
         <div className="max-w-2xl">
-          <p className="text-xs font-medium text-[#84F28B]">Gallery</p>
+          <p className="text-xs font-medium text-[#F2D27A]">Gallery</p>
           <h2 className="mt-3 font-display text-[clamp(1.75rem,3.2vw,2.6rem)] font-bold leading-[1.16] tracking-tight text-[#F6F7FC]">
             Real prints out in the wild.
           </h2>
@@ -52,15 +52,13 @@ export function GallerySection() {
         <div className="mt-8 space-y-6">
           {/* Panoramic Full-Width Showcase of the 9-Octi Spooky Lineup */}
           <article className="overflow-hidden rounded-3xl border border-[#F6F7FC]/10 bg-[#101428]">
-            <div className="bg-[#E5E3DE] px-4 py-6 sm:px-8 sm:py-8">
-              <ResilientImage
-                src={LINEUP_MEDIA.src}
-                alt={LINEUP_MEDIA.alt}
-                title={LINEUP_MEDIA.title}
-                fit="contain"
-                className="mx-auto aspect-[26/10] w-full max-w-[1040px] bg-[#E5E3DE]"
-              />
-            </div>
+            <ResilientImage
+              src={LINEUP_MEDIA.src}
+              alt={LINEUP_MEDIA.alt}
+              title={LINEUP_MEDIA.title}
+              fit="cover"
+              className="aspect-[2400/755] w-full bg-[#E4E0D7]"
+            />
 
             <div className="p-6 sm:p-8">
               <div className="max-w-2xl">

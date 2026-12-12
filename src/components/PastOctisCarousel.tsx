@@ -23,11 +23,34 @@ export function PastOctisCarousel({
   function scrollByDirection(direction: 'left' | 'right') {
     const el = scrollerRef.current;
     if (!el) return;
-    const distance = Math.max(260, Math.floor(el.clientWidth * 0.7));
-    el.scrollBy({
-      left: direction === 'left' ? -distance : distance,
-      behavior: 'smooth',
-    });
+    const maxScroll = el.scrollWidth - el.clientWidth;
+    if (maxScroll <= 0) return;
+
+    const firstCard = el.firstElementChild as HTMLElement | null;
+    const step = firstCard
+      ? firstCard.clientWidth + 20
+      : Math.max(260, Math.floor(el.clientWidth * 0.7));
+
+    if (direction === 'left') {
+      if (el.scrollLeft <= 8) {
+        el.scrollTo({ left: maxScroll, behavior: 'smooth' });
+      } else {
+        el.scrollTo({
+          left: Math.max(0, el.scrollLeft - step),
+          behavior: 'smooth',
+        });
+      }
+      return;
+    }
+
+    if (el.scrollLeft >= maxScroll - 8) {
+      el.scrollTo({ left: 0, behavior: 'smooth' });
+    } else {
+      el.scrollTo({
+        left: Math.min(maxScroll, el.scrollLeft + step),
+        behavior: 'smooth',
+      });
+    }
   }
 
   function togglePhotoView(id: string) {
@@ -56,36 +79,15 @@ export function PastOctisCarousel({
       className="octi-section border-t border-[#F6F7FC]/8"
     >
       <div className="mx-auto max-w-[1160px] px-6 lg:px-8">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <p className="text-xs font-medium text-[#A4AEC8]">Past Octis</p>
-            <h2 className="mt-1.5 font-display text-xl font-bold text-[#F6F7FC] sm:text-2xl">
-              Earlier cosmic forms from the archive.
-            </h2>
-            <p className="mt-1 text-xs text-[#A4AEC8]">
-              Tap color swatches or the camera icon to preview print colorways and
-              real photos.
-            </p>
-          </div>
-
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => scrollByDirection('left')}
-              aria-label="Scroll past Octis left"
-              className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-[#F6F7FC]/15 bg-[#101428]/50 text-[#F6F7FC]/85 backdrop-blur-sm transition-colors duration-150 hover:border-[#F6F7FC]/35 hover:bg-[#181E38]/80 hover:text-[#F6F7FC]"
-            >
-              <ChevronLeft className="h-4 w-4" aria-hidden="true" />
-            </button>
-            <button
-              type="button"
-              onClick={() => scrollByDirection('right')}
-              aria-label="Scroll past Octis right"
-              className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-[#F6F7FC]/15 bg-[#101428]/50 text-[#F6F7FC]/85 backdrop-blur-sm transition-colors duration-150 hover:border-[#F6F7FC]/35 hover:bg-[#181E38]/80 hover:text-[#F6F7FC]"
-            >
-              <ChevronRight className="h-4 w-4" aria-hidden="true" />
-            </button>
-          </div>
+        <div>
+          <p className="text-xs font-medium text-[#F2D27A]">Past Octis</p>
+          <h2 className="mt-1.5 font-display text-xl font-bold text-[#F6F7FC] sm:text-2xl">
+            Earlier cosmic forms from the archive.
+          </h2>
+          <p className="mt-1 text-xs text-[#A4AEC8]">
+            Tap color swatches or the camera icon to preview print colorways and
+            real photos.
+          </p>
         </div>
 
         <div
@@ -270,6 +272,25 @@ export function PastOctisCarousel({
               </article>
             );
           })}
+        </div>
+
+        <div className="mt-5 flex items-center justify-center gap-2.5">
+          <button
+            type="button"
+            onClick={() => scrollByDirection('left')}
+            aria-label="Previous past Octis"
+            className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-[#F6F7FC]/15 bg-[#101428]/50 text-[#F6F7FC]/85 backdrop-blur-sm transition-colors duration-150 hover:border-[#F6F7FC]/35 hover:bg-[#181E38]/80 hover:text-[#F6F7FC]"
+          >
+            <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            onClick={() => scrollByDirection('right')}
+            aria-label="Next past Octis"
+            className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-[#F6F7FC]/15 bg-[#101428]/50 text-[#F6F7FC]/85 backdrop-blur-sm transition-colors duration-150 hover:border-[#F6F7FC]/35 hover:bg-[#181E38]/80 hover:text-[#F6F7FC]"
+          >
+            <ChevronRight className="h-4 w-4" aria-hidden="true" />
+          </button>
         </div>
       </div>
     </section>
