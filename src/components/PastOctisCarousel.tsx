@@ -92,7 +92,7 @@ export function PastOctisCarousel({
 
         <div
           ref={scrollerRef}
-          className="mt-8 flex snap-x snap-mandatory gap-5 overflow-x-auto pb-2"
+          className="scrollbar-none mt-8 flex snap-x snap-mandatory gap-5 overflow-x-auto pb-2"
         >
           {PAST_OCTI_RENDERS.map((octi) => {
             const isSelected = activeConceptId === toConceptSlug(octi.name);
@@ -274,22 +274,22 @@ export function PastOctisCarousel({
           })}
         </div>
 
-        <div className="mt-5 flex items-center justify-center gap-2.5">
+        <div className="mt-5 flex items-center justify-center gap-3.5">
           <button
             type="button"
             onClick={() => scrollByDirection('left')}
             aria-label="Previous past Octis"
-            className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-[#F6F7FC]/15 bg-[#101428]/50 text-[#F6F7FC]/85 backdrop-blur-sm transition-colors duration-150 hover:border-[#F6F7FC]/35 hover:bg-[#181E38]/80 hover:text-[#F6F7FC]"
+            className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-[#F6F7FC]/15 bg-[#101428]/55 text-[#F6F7FC]/85 backdrop-blur-sm transition-colors duration-150 hover:border-[#F6F7FC]/35 hover:bg-[#181E38]/85 hover:text-[#F6F7FC]"
           >
-            <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+            <ChevronLeft className="h-5 w-5" aria-hidden="true" />
           </button>
           <button
             type="button"
             onClick={() => scrollByDirection('right')}
             aria-label="Next past Octis"
-            className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-[#F6F7FC]/15 bg-[#101428]/50 text-[#F6F7FC]/85 backdrop-blur-sm transition-colors duration-150 hover:border-[#F6F7FC]/35 hover:bg-[#181E38]/80 hover:text-[#F6F7FC]"
+            className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-[#F6F7FC]/15 bg-[#101428]/55 text-[#F6F7FC]/85 backdrop-blur-sm transition-colors duration-150 hover:border-[#F6F7FC]/35 hover:bg-[#181E38]/85 hover:text-[#F6F7FC]"
           >
-            <ChevronRight className="h-4 w-4" aria-hidden="true" />
+            <ChevronRight className="h-5 w-5" aria-hidden="true" />
           </button>
         </div>
       </div>

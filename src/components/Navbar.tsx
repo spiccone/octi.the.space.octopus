@@ -17,22 +17,22 @@ export function Navbar({ onJoinClick }: NavbarProps) {
           <span className="truncate">Octi the Space Octopus</span>
         </a>
 
-        <nav
-          aria-label="Primary"
-          className="hidden md:flex items-center gap-7 text-sm font-medium text-[#A4AEC8]"
-        >
-          {NAV_LINKS.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="whitespace-nowrap shrink-0 py-1 transition-colors duration-150 hover:text-[#F6F7FC] hover:underline underline-offset-4 decoration-[#84F28B]"
-            >
-              {link.label}
-            </a>
-          ))}
-        </nav>
+        <div className="hidden sm:ml-auto sm:flex items-center gap-7 shrink-0">
+          <nav
+            aria-label="Primary"
+            className="hidden md:flex items-center gap-7 text-sm font-medium text-[#A4AEC8]"
+          >
+            {NAV_LINKS.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                className="whitespace-nowrap shrink-0 py-1 transition-colors duration-150 hover:text-[#F6F7FC] hover:underline underline-offset-4 decoration-[#84F28B]"
+              >
+                {link.label}
+              </a>
+            ))}
+          </nav>
 
-        <div className="hidden sm:flex items-center shrink-0">
           <button
             type="button"
             onClick={onJoinClick}
