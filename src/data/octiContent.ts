@@ -276,16 +276,6 @@ export const GALLERY_PHOTO_CARDS: GalleryPhotoCard[] = [
     alt: UNDIE_OCTI_MEDIA.alt,
     surfaceClass: 'bg-[#ECE6E1]',
   },
-  {
-    id: 'gallery-cyan-demon',
-    title: 'Glow Demon Octi',
-    meta: 'Spooky Crew · Luminous Blue Print',
-    description:
-      'A glowing cyan-blue print of Demon Octi with curved black horns and jet-black eyes floating in a starry void.',
-    src: '/assets/octi-demon-blue-photo-zoomed.jpg',
-    alt: 'Close-up real photo of a glowing cyan-blue 3D-printed Demon Octi with curved black horns floating against a dark starry sequined backdrop',
-    surfaceClass: 'bg-[#070914]',
-  },
 ];
 
 export const PRINT_BED_MEDIA = {
