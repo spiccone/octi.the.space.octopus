@@ -219,7 +219,44 @@ export const UNDIE_OCTI_MEDIA = {
     'Made for lingerie night on the Happy Thursday cruiser ride—sparkly black prints dressed up in metallic purple, teal, and blush straps.',
 };
 
+export const EARRING_GALLERY_SLIDES: PumpkinGallerySlide[] = [
+  {
+    id: 'earrings-santa',
+    label: 'Santa Octi',
+    src: '/assets/octi-earrings-santa.jpg',
+    alt: 'Pair of miniature 3D-printed Santa Octi earrings wearing red Santa hats, white beards, and white cuffs suspended on silver chains against a solid black background',
+    caption:
+      'Mini 3D-printed Santa Octis in red hats, white beards, and fluffy tentacle cuffs hanging from silver chains.',
+  },
+  {
+    id: 'earrings-lavender',
+    label: 'Lavender Octi',
+    src: '/assets/octi-earrings-lavender.jpg',
+    alt: 'Pair of miniature pastel lavender 3D-printed Octi earrings with glossy dark eyes suspended on silver chains against a solid black background',
+    caption:
+      'Soft lavender 3D-printed Octis with glossy dark eyes suspended on delicate silver chains.',
+  },
+  {
+    id: 'earrings-winter',
+    label: 'Snowman Octi',
+    src: '/assets/octi-earrings-winter.jpg',
+    alt: 'Pair of miniature sparkly white Snowman Octi earrings wearing pastel blue-and-cream beanies, lilac scarves, and pink mittens suspended on silver chains against a solid black background',
+    caption:
+      'Sparkly white Snowman Octis bundled up in pastel blue beanies, lilac scarves, and tiny pink mittens on silver chains.',
+  },
+];
+
 export const GALLERY_PHOTO_CARDS: GalleryPhotoCard[] = [
+  {
+    id: 'gallery-earrings',
+    title: 'Octi Earrings',
+    meta: 'Lightweight Earrings · Silver Chains',
+    description: EARRING_GALLERY_SLIDES[0].caption,
+    src: EARRING_GALLERY_SLIDES[0].src,
+    alt: EARRING_GALLERY_SLIDES[0].alt,
+    surfaceClass: 'bg-black',
+    slides: EARRING_GALLERY_SLIDES,
+  },
   {
     id: 'gallery-pumpkins',
     title: 'Pumpkin Patch Octis',
