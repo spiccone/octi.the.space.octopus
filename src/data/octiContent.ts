@@ -223,7 +223,7 @@ export const EARRING_GALLERY_SLIDES: PumpkinGallerySlide[] = [
   {
     id: 'earrings-santa',
     label: 'Santa Octi',
-    src: '/assets/octi-earrings-santa.jpg',
+    src: '/assets/octi-earrings-santa.jpg?v=2',
     alt: 'Pair of miniature 3D-printed Santa Octi earrings wearing red Santa hats, white beards, and white cuffs suspended on silver chains against a solid black background',
     caption:
       'Mini 3D-printed Santa Octis in red hats, white beards, and fluffy tentacle cuffs hanging from silver chains.',
@@ -231,7 +231,7 @@ export const EARRING_GALLERY_SLIDES: PumpkinGallerySlide[] = [
   {
     id: 'earrings-lavender',
     label: 'Lavender Octi',
-    src: '/assets/octi-earrings-lavender.jpg',
+    src: '/assets/octi-earrings-lavender.jpg?v=2',
     alt: 'Pair of miniature pastel lavender 3D-printed Octi earrings with glossy dark eyes suspended on silver chains against a solid black background',
     caption:
       'Soft lavender 3D-printed Octis with glossy dark eyes suspended on delicate silver chains.',
@@ -239,7 +239,7 @@ export const EARRING_GALLERY_SLIDES: PumpkinGallerySlide[] = [
   {
     id: 'earrings-winter',
     label: 'Snowman Octi',
-    src: '/assets/octi-earrings-winter.jpg',
+    src: '/assets/octi-earrings-winter.jpg?v=2',
     alt: 'Pair of miniature sparkly white Snowman Octi earrings wearing pastel blue-and-cream beanies, lilac scarves, and pink mittens suspended on silver chains against a solid black background',
     caption:
       'Sparkly white Snowman Octis bundled up in pastel blue beanies, lilac scarves, and tiny pink mittens on silver chains.',
