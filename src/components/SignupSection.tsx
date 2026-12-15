@@ -372,7 +372,7 @@ export function SignupSection({
                     autoComplete="given-name"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    placeholder="Alex"
+                    placeholder="Octi"
                     className="mt-1.5 block min-h-[42px] w-full rounded-xl border border-[#F6F7FC]/12 bg-[#070914]/80 px-3.5 py-2 text-sm text-[#F6F7FC] placeholder:text-[#A4AEC8]/55 transition-colors duration-150 focus:border-glow focus:outline-none"
                   />
                 </div>
