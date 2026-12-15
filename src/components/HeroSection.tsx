@@ -109,7 +109,7 @@ export function HeroSection({ onJoinClick }: HeroSectionProps) {
 
         <p className="mt-5 max-w-[58ch] text-base leading-[1.7] text-[#E1E7F5] sm:text-lg drop-shadow-[0_2px_16px_rgba(7,9,20,0.9)]">
           Meet Octi—born from a vision of a constellation octopus drifting
-          through deep space, now 3D printed in small batches as glow-eyed
+          through deep space, now 3D printed in tiny batches as glow-eyed
           friends, earrings, spooky critters, and whatever silly disguise comes
           next.
         </p>
